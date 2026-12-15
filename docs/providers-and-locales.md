@@ -48,10 +48,16 @@ Remaining upstream locales are tracked as `planned` in [`parity.toml`](../parity
 
 ## Checksum calculators
 
-`laravel_rust_faker::calculators` exposes checksum helpers (`luhn`, `iban`, `ean`, `isbn`, and national/VAT validators). For example, the documented public ABN AMRO test IBAN validates cleanly:
+`laravel_rust_faker::calculators` exposes checksum helpers (`luhn`, `iban`, `ean`, `isbn`, and national/VAT validators). For example, an intentionally invalid placeholder such as `NL00XXXX0000000000` fails the ISO 13616 mod-97 check, while dynamically generated values pass:
 
 ```rust
-use laravel_rust_faker::calculators::iban;
+use laravel_rust_faker::{Locale, Result, calculators::iban, fake_for};
 
-assert!(iban::is_valid("NL00XXXX0000000000"));
+fn check_iban() -> Result<()> {
+    assert!(!iban::is_valid("NL00XXXX0000000000"));
+    let mut faker = fake_for(Locale::NlNl, 42);
+    let generated = faker.iban(Some("NL"), "", None)?;
+    assert!(iban::is_valid(&generated));
+    Ok(())
+}
 ```

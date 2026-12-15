@@ -109,7 +109,8 @@ async fn service_provider_boots_and_resolves_faker_hub() {
 fn documented_cookbook_and_calculator_examples_pass() {
     use laravel_rust_faker::calculators::iban;
 
-    // Checksum calculator validation on dynamically generated synthetic IBAN
+    // Checksum calculator validation on intentionally invalid placeholder + dynamically generated synthetic IBAN
+    assert!(!iban::is_valid("NL00XXXX0000000000"));
     let mut nl_gen = fake_for(Locale::NlNl, 42);
     let generated_iban = nl_gen.iban(Some("NL"), "", None).unwrap();
     assert!(iban::is_valid(&generated_iban));
