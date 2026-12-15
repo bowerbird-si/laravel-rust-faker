@@ -1,26 +1,32 @@
-//! Rust port of fakerphp/faker: seeded, deterministic fake-data generator with core providers, locales, and Laravel factory helpers.
+//! Rust port of `fakerphp/faker` v1.24.1 with Laravel for Rust 0.3 factory and seeder integration.
 //!
-//! Upstream: <https://github.com/FakerPHP/Faker>
+//! Community package, not affiliated with Laravel.
+//!
+//! # Quick start
 //!
 //! ```
-//! assert_eq!(laravel_rust_faker::version(), env!("CARGO_PKG_VERSION"));
+//! use laravel_rust_faker::{Locale, fake_for};
+//!
+//! let mut faker = fake_for(Locale::NlNl, 42);
+//! let name = faker.name(None);
+//! let city = faker.city();
+//! assert!(!name.is_empty());
+//! assert!(!city.is_empty());
 //! ```
-#![forbid(unsafe_code)]
-#![deny(missing_docs)]
 
-/// The version of this crate.
-///
-/// ```
-/// assert!(!laravel_rust_faker::version().is_empty());
-/// ```
-pub fn version() -> &'static str {
-    env!("CARGO_PKG_VERSION")
-}
+pub mod config;
+pub mod helpers;
+pub mod hub;
+pub mod provider;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn version_is_set() {
-        assert_eq!(super::version(), env!("CARGO_PKG_VERSION"));
-    }
-}
+pub use config::{DEFAULT_FAKER_LOCALE, DEFAULT_FAKER_TIMEZONE, FakerConfig};
+pub use helpers::{FactoryFaker, app_faker, fake, fake_for, fake_locale, fake_seeded};
+pub use hub::FakerHub;
+pub use provider::FakerServiceProvider;
+
+pub use laravel_rust_faker_core::{
+    BiasedFn, Coordinates, CreditCardDetails, DATE_TIME_AD_MIN, DEFAULT_MAX_RETRIES, FakeDateTime,
+    FakerError, GbVatType, Gender, Generator, IMAGE_BASE_URL, IMAGE_FORMATS, Locale, MAX_ALLOWED_RETRIES,
+    MAX_HTML_DEPTH, MAX_HTML_WIDTH, MAX_PARSE_DEPTH, MAX_PATTERN_LEN, MAX_REGEX_OUTPUT_LEN, MAX_REGEX_REPEAT,
+    MT_RAND_MAX, OptionalGenerator, PhpMt19937, Result, UniqueGenerator, ValidGenerator, calculators,
+};

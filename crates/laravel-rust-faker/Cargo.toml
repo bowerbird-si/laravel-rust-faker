@@ -3,8 +3,8 @@ name = "laravel-rust-faker"
 description = "Rust port of fakerphp/faker: seeded, deterministic fake-data generator with core providers, locales, and Laravel factory helpers. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/laravel-rust-faker"
 readme = "README.md"
-keywords = ["laravel", "faker", "fakerphp"]
-categories = ["web-programming"]
+keywords = ["laravel", "faker", "fakerphp", "factories", "seeders"]
+categories = ["development-tools::testing", "web-programming"]
 include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 version.workspace = true
 edition.workspace = true
@@ -15,6 +15,11 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
+laravel-rust.workspace = true
+laravel-rust-faker-core = { version = "0.1.0", path = "../laravel-rust-faker-core" }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [lints]
 workspace = true

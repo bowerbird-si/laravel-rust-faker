@@ -1,0 +1,33 @@
+[package]
+name = "laravel-rust-faker-core"
+description = "Rust port of fakerphp/faker: framework-free deterministic MT19937 fake-data generator, core providers, and locales. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-faker-core"
+readme = "README.md"
+keywords = ["laravel", "faker", "fakerphp", "fixtures", "testing"]
+categories = ["development-tools::testing", "web-programming"]
+include = ["src/**", "data/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+getrandom.workspace = true
+jiff.workspace = true
+md-5.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+# 1.0.157 is the first version without RUSTSEC-2026-0649 and RUSTSEC-2026-0650.
+serde_json = "1.0.157"
+tempfile = "3"
+
+[lints]
+workspace = true

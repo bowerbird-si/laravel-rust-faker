@@ -1,0 +1,1283 @@
+{
+    "format_version": 1,
+    "cases": [
+        {
+            "id": "payment-cc-default",
+            "ability": "payment.credit_card_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "creditCardNumber",
+            "args": [
+                null,
+                false,
+                "-"
+            ],
+            "mode": "sha256",
+            "sha256": "6156d460cfab3faf44bedca7b8db3e2ae6fddcb536603f4114dabb1caf4dd1b2",
+            "length": 16,
+            "format_pattern": "/^\\d{13,16}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "payment-cc-visa",
+            "ability": "payment.credit_card_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "creditCardNumber",
+            "args": [
+                "Visa",
+                false,
+                "-"
+            ],
+            "mode": "sha256",
+            "sha256": "1016eec1af79123e15089fd13d751a158d73ee673626732c4eb21581c5d693b9",
+            "length": 16,
+            "format_pattern": "/^4\\d{15}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "payment-cc-visa-retired",
+            "ability": "payment.credit_card_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "creditCardNumber",
+            "args": [
+                "Visa Retired",
+                false,
+                "-"
+            ],
+            "mode": "sha256",
+            "sha256": "157366b8490b1ff3e8760211a43bfd81eb3e5a0aab302b559b887da6bcc5edee",
+            "length": 13,
+            "format_pattern": "/^4\\d{12}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "payment-cc-mastercard",
+            "ability": "payment.credit_card_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "creditCardNumber",
+            "args": [
+                "MasterCard",
+                false,
+                "-"
+            ],
+            "mode": "sha256",
+            "sha256": "e929c23e6a8cc587dc8349e276a1cc4df11ae68086823007a8cfa11567ade7e0",
+            "length": 16,
+            "format_pattern": "/^(?:5[1-5]|2[2-7])\\d{14}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "payment-cc-amex",
+            "ability": "payment.credit_card_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "creditCardNumber",
+            "args": [
+                "American Express",
+                false,
+                "-"
+            ],
+            "mode": "sha256",
+            "sha256": "a6651623941a72fe1e22319c948ab2e9ad9ce6f20fa1371e29c0b25c7a69ca7e",
+            "length": 15,
+            "format_pattern": "/^3[47]\\d{13}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "payment-cc-discover",
+            "ability": "payment.credit_card_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "creditCardNumber",
+            "args": [
+                "Discover Card",
+                false,
+                "-"
+            ],
+            "mode": "sha256",
+            "sha256": "0e573c1b39d5ed5f7c4fbe64b22a1845c28e668d06f8fc0821a42dac405f8cca",
+            "length": 16,
+            "format_pattern": "/^6011\\d{12}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "payment-cc-jcb",
+            "ability": "payment.credit_card_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "creditCardNumber",
+            "args": [
+                "JCB",
+                false,
+                "-"
+            ],
+            "mode": "sha256",
+            "sha256": "d1da83dcfd8bd1fb1655c0c2ac2d9471df2d70a4ab40e43f80851bf337f176f8",
+            "length": 16,
+            "format_pattern": "/^35(?:28|89)\\d{12}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "payment-cc-visa-formatted",
+            "ability": "payment.credit_card_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "creditCardNumber",
+            "args": [
+                "Visa",
+                true,
+                "-"
+            ],
+            "mode": "sha256",
+            "sha256": "64af6e5a3a4f56976ae5490cd8c984b94fac49b10b11bbce53b0955a08ef8c0d",
+            "length": 19,
+            "format_pattern": "/^\\d{4}-\\d{4}-\\d{4}-\\d{4}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "payment-cc-amex-spaced",
+            "ability": "payment.credit_card_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "creditCardNumber",
+            "args": [
+                "American Express",
+                true,
+                " "
+            ],
+            "mode": "sha256",
+            "sha256": "6fcc577af88a8030608e5a53b3ad82999e939a9fcbc236e21e5460bcc7739768",
+            "length": 18,
+            "format_pattern": "/^\\d{4} \\d{4} \\d{4} \\d{3}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "payment-iban-random",
+            "ability": "payment.iban",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "iban",
+            "args": [
+                null,
+                "",
+                null
+            ],
+            "mode": "sha256",
+            "sha256": "731d7e4e0068faf593aa3f0c9d1057d0b9994461be4178b0b7b065d7b6c0bb5a",
+            "length": 18,
+            "format_pattern": "/^[A-Z]{2}\\d{2}[A-Z0-9]{11,30}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "payment-iban-nl",
+            "ability": "payment.iban",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "iban",
+            "args": [
+                "NL",
+                "",
+                null
+            ],
+            "mode": "sha256",
+            "sha256": "ab46fe5c71896464b6407f3fa8a5a34ee50baa3336d58d21178696f44cf95358",
+            "length": 18,
+            "format_pattern": "/^NL\\d{2}[A-Z]{4}\\d{10}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "payment-iban-nl-prefix",
+            "ability": "payment.iban",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "iban",
+            "args": [
+                "NL",
+                "ABNA",
+                null
+            ],
+            "mode": "sha256",
+            "sha256": "d7dc4e3a714903aa9abd16ceba96c51720d4e16c81054b5552bc23f0112ef915",
+            "length": 18,
+            "format_pattern": "/^NL\\d{2}ABNA\\d{10}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "payment-iban-be",
+            "ability": "payment.iban",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "iban",
+            "args": [
+                "BE",
+                "",
+                null
+            ],
+            "mode": "sha256",
+            "sha256": "d7b5466827f549b8355e0eb58ccaa1654e31301e7b3db097cd772dba905e7e63",
+            "length": 16,
+            "format_pattern": "/^BE\\d{14}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "payment-iban-fr",
+            "ability": "payment.iban",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "iban",
+            "args": [
+                "FR",
+                "",
+                null
+            ],
+            "mode": "sha256",
+            "sha256": "f9a2dfbccb9a03e23a318af2cc6f1a72ffda9fce41c6aa2d42f8bf547fc3640c",
+            "length": 27,
+            "format_pattern": "/^FR\\d{12}[A-Z0-9]{11}\\d{2}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "payment-iban-de",
+            "ability": "payment.iban",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "iban",
+            "args": [
+                "DE",
+                "",
+                null
+            ],
+            "mode": "sha256",
+            "sha256": "8f534ccc44efd51c5369b714c1a3901b974f86b99074f6408fab409b5d060339",
+            "length": 22,
+            "format_pattern": "/^DE\\d{20}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "payment-iban-gb",
+            "ability": "payment.iban",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "iban",
+            "args": [
+                "GB",
+                "",
+                null
+            ],
+            "mode": "sha256",
+            "sha256": "e7ac6c128a673761519c4af9ea2f3900f890b7de99b30d8a574b72a01d71c79b",
+            "length": 22,
+            "format_pattern": "/^GB\\d{2}[A-Z]{4}\\d{14}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "payment-swift-bic-seed-42",
+            "ability": "payment.swift_bic",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "swiftBicNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "2fc2f3aeae7dc6d3e4d9ad88ab618f15a2a0ec060be1aebfb2b4fc7e43ccc0b0",
+            "length": 8,
+            "format_pattern": "/^[A-Z]{6}[0-9A-Z]{2}([0-9A-Z]{3})?$/",
+            "checksum": "none"
+        },
+        {
+            "id": "payment-swift-bic-seed-99",
+            "ability": "payment.swift_bic",
+            "locale": "en_US",
+            "seed": 99,
+            "method": "swiftBicNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "581ae39689a5883bfea4eeb5bd1a858f093bf23485e5c88059004d54b53b187b",
+            "length": 8,
+            "format_pattern": "/^[A-Z]{6}[0-9A-Z]{2}([0-9A-Z]{3})?$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-email-en-us",
+            "ability": "internet.email",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "email",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "7daa6d763a42ecf8b17676dcabc73ebe2e6ce15d05342cb538684ec09ded9938",
+            "length": 25,
+            "format_pattern": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-safe-email-en-us",
+            "ability": "internet.safe_email",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "safeEmail",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "e24b526f1273f18550956854e4583864965cb7b9e5129338f21b211fb340ebd9",
+            "length": 19,
+            "format_pattern": "/^[^@\\s]+@example\\.(com|org|net)$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-free-email-en-us",
+            "ability": "internet.free_email",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "freeEmail",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "a49be1dc8d2c22cc6e710c66ac8250f5f918b24227fc36fb0ac37f9a939d90f6",
+            "length": 17,
+            "format_pattern": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-company-email-en-us",
+            "ability": "internet.company_email",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "companyEmail",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "57a710b422a1ead83507c8fc378718fe94b1a3aad15738bacd09ea9e74193fc3",
+            "length": 22,
+            "format_pattern": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-username-en-us",
+            "ability": "internet.user_name",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "userName",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "820cab9a847c26aca0d3861c43e774225ffb0d489c498e9a7bf8ab63ddc6d17d",
+            "length": 7,
+            "format_pattern": "/^[a-z0-9_.]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-password-default",
+            "ability": "internet.password",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "password",
+            "args": [
+                6,
+                20
+            ],
+            "mode": "sha256",
+            "sha256": "d2a00836133847d6ba14bf14c9ad313e0b5b89b3ebbc7afac35fbf05fbcc956d",
+            "length": 18,
+            "format_pattern": "/^[\\x21-\\x7e]{6,20}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-ipv4",
+            "ability": "internet.ipv4",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "ipv4",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "5719b9237019f5d2d5917571354f29963d3b85510de4f01d103412e54e9de42a",
+            "length": 14,
+            "format_pattern": "/^(?:\\d{1,3}\\.){3}\\d{1,3}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-ipv4-seed-99",
+            "ability": "internet.ipv4",
+            "locale": "en_US",
+            "seed": 99,
+            "method": "ipv4",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "f63065f79e90e6e0e3543be3348d64ef029a4153a21416273ce0cfb86e8d53e3",
+            "length": 13,
+            "format_pattern": "/^(?:\\d{1,3}\\.){3}\\d{1,3}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-ipv6",
+            "ability": "internet.ipv6",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "ipv6",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "e7381895a9cb22ee8c20bb07f567b586a875a38d5cab6faeaf8d7143a18dbe39",
+            "length": 38,
+            "format_pattern": "/^(?:[0-9a-f]{1,4}:){7}[0-9a-f]{1,4}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-local-ipv4",
+            "ability": "internet.local_ipv4",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "localIpv4",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "64b5ff247071bcda58ab8f6063083267566ef375402f83f7cd043d4ff184e346",
+            "length": 13,
+            "format_pattern": "/^(?:10\\.\\d{1,3}|172\\.(?:1[6-9]|2\\d|3[01])|192\\.168)\\.\\d{1,3}\\.\\d{1,3}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-mac-address",
+            "ability": "internet.mac_address",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "macAddress",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "4347491d0843798829f47b29e3f89445c076a2d3aadb8db0116a0ce237873dde",
+            "length": 17,
+            "format_pattern": "/^(?:[0-9A-F]{2}:){5}[0-9A-F]{2}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-email-nl-nl",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "email",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "5b951255a9cbb480a7cf0b59920fa944729f19aa90584f24d2599b67a2a1a237",
+            "length": 16,
+            "format_pattern": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-email-nl-be",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "email",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "a7a049b17d29a37a63e4089a6beac2a956ca5b6cf7145876dff2f061c8ee7b54",
+            "length": 18,
+            "format_pattern": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-email-fr-be",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "email",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "a7a049b17d29a37a63e4089a6beac2a956ca5b6cf7145876dff2f061c8ee7b54",
+            "length": 18,
+            "format_pattern": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-email-fr-fr",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "email",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "76f56fe3671d78c534476f7fef76ae52914aa557b3bf82f46d3a70f2fd5283e2",
+            "length": 15,
+            "format_pattern": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-email-de-de",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "email",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "9e5f75b0dbf44867b5949301c82bf6d4dfc79538a6bd8c1231f264f901843c81",
+            "length": 17,
+            "format_pattern": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-email-en-gb",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "email",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "2d156cdd7629f4e2c46e50531f9fca930b50c28f5f4e51dcb7297cebe84315af",
+            "length": 18,
+            "format_pattern": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-username-de-de",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 123,
+            "method": "userName",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "84b2d389d233c7a11b9adf9af49cf6cd17221f64ba85b387f3b442ef9d1e8219",
+            "length": 7,
+            "format_pattern": "/^[a-z0-9_.]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "internet-username-fr-fr",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 123,
+            "method": "userName",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "baa04975f4656e7fa57977dfa243158ab64d0f973ce652485b3fc097f016d2e0",
+            "length": 10,
+            "format_pattern": "/^[a-z0-9_.]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-e164",
+            "ability": "phone.e164_phone_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "e164PhoneNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "ea9e100d2656b01fc1d1b7521a9a2b3f62517d1c546542f61841435c919cc830",
+            "length": 12,
+            "format_pattern": "/^\\+\\d{8,15}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-imei",
+            "ability": "phone.imei",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "imei",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "749d86db2a51c78d4ea53308a74d3dee2e7feac3fa3457b9f4613127a6581cb5",
+            "length": 15,
+            "format_pattern": "/^\\d{15}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "phone-en-us",
+            "ability": "phone.phone_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "phoneNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "9fc1e8d8effd11f9a7c096f0be7e516041c7a5054af9e4969f8a393b1ab33fbb",
+            "length": 12,
+            "format_pattern": "/^[\\d\\s().+x-]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-en-us-toll-free",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "tollFreePhoneNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "8d966b686bea8ba19a4e5db11fe297132a89638f240893b19de5438691e3577d",
+            "length": 14,
+            "format_pattern": "/^[\\d\\s().-]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-en-us-ext",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "phoneNumberWithExtension",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "8b297e13afa9534d9e6a0ed15f862db124943cbac4e0b511e6316558ac6047b2",
+            "length": 20,
+            "format_pattern": "/^[\\d\\s().+x-]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-en-us-area-code",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "areaCode",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "ee9d527a0a6108477fc5c98cf2a00f65d38c8e8508c4d17c1c11b2441c78a2ec",
+            "length": 3,
+            "format_pattern": "/^[2-9]\\d{2}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-en-us-exchange-code",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "exchangeCode",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "a73ab888363736220eb589458721088241ee10059b1f5898a13fe9c2e14fcd8c",
+            "length": 3,
+            "format_pattern": "/^[2-9]\\d{2}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-en-gb",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "phoneNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "7afb536d13359069b1d2163361a7549b2c70e1d486d8d5eb5accd9e17a31e4c3",
+            "length": 13,
+            "format_pattern": "/^[\\d\\s()+]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-en-gb-mobile",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "mobileNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "6d38285b17c142536201ed954460a1051cccdf8db20bc6fc097990469acafb6a",
+            "length": 11,
+            "format_pattern": "/^[\\d\\s()+]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-nl-nl",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "phoneNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "2f466aaa9b306346a312d21c16f748849db148aaec72d749c345a2d9d0401cfc",
+            "length": 11,
+            "format_pattern": "/^[\\d\\s()+-]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-nl-be",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "phoneNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "e106381315bfe6765d789d55259bc2530c9d4c0ca864cedc3f69e667760c8cb7",
+            "length": 13,
+            "format_pattern": "/^[\\d\\s()+\\/-]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-fr-be",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "phoneNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "e106381315bfe6765d789d55259bc2530c9d4c0ca864cedc3f69e667760c8cb7",
+            "length": 13,
+            "format_pattern": "/^[\\d\\s()+\\/-]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-fr-fr",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "phoneNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "faf36b9717fab2ec94627547dc52d40969387d19ebd2f7585b1f67d10ac20ab3",
+            "length": 10,
+            "format_pattern": "/^[\\d\\s().+-]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-fr-fr-mobile",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "mobileNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "7c0e0b30e13de3fcdb1a419763e99fb3997b5b6863414862477622c5866e506b",
+            "length": 14,
+            "format_pattern": "/^[\\d\\s().+-]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-fr-fr-service",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "serviceNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "b39360cdd13d3320cdd703c6c64cd01fce2faa14d482722678fe2972235af67e",
+            "length": 14,
+            "format_pattern": "/^[\\d\\s().+-]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-de-de",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "phoneNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "ece6f544e3953df42eb2820d7718309c8d935abeb61e627561bcad945097eb75",
+            "length": 19,
+            "format_pattern": "/^[\\d\\s()+\\/-]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-de-de-toll-free",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "tollFreePhoneNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "4be00169b741329d4263c4ceeb1b792e3c7c2111b8dd981653f0e113094d576a",
+            "length": 13,
+            "format_pattern": "/^[\\d\\s()+\\/-]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-de-de-mobile",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "mobileNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "b741da11e67a952bc6681e724b3fe5cb2380d045b3262cf01e71f356597738ec",
+            "length": 12,
+            "format_pattern": "/^[\\d\\s()+\\/-]+$/",
+            "checksum": "none"
+        },
+        {
+            "id": "phone-de-de-area-code",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "areaCode",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "b9d7ccd5bdd0a0baf344adfc5669d27b3503f59f4a1d87bdd61b94d0810c7fe0",
+            "length": 4,
+            "format_pattern": "/^[2-9]\\d{1,4}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "id-en-us-ssn",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "ssn",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "eed7f61a233f6ddce6038a575b85321c7119b1098ae3728816fd81ddfb6cdfd3",
+            "length": 11,
+            "format_pattern": "/^\\d{3}-\\d{2}-\\d{4}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "id-en-us-ein",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "ein",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "9fa247955ac26a17962221845f728a6bb73652fdced906cb525ba3388d91023b",
+            "length": 10,
+            "format_pattern": "/^\\d{2}-\\d{7}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "id-en-us-bank-account",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "bankAccountNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "1f6f6eec287adf418c8edb7ad3bae3deb90a024485d6686410feaf5bca9f4d44",
+            "length": 12,
+            "format_pattern": "/^\\d{5,17}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "id-en-us-bank-routing",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "bankRoutingNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "b0fae978e2d89857c120c9a604c0769c66fe26a510aa93164cdacfcd372025ef",
+            "length": 9,
+            "format_pattern": "/^\\d{9}$/",
+            "checksum": "us_routing"
+        },
+        {
+            "id": "id-en-gb-nino",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "nino",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "0fd243220ced7175f78d5886bd0fdb06645e1a4a935cea7680f597257b0549ee",
+            "length": 9,
+            "format_pattern": "/^[A-CEGHJ-PR-TW-Z]{2}\\d{6}[A-D]$/",
+            "checksum": "none"
+        },
+        {
+            "id": "id-en-gb-vat-standard",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "vat",
+            "args": [
+                null
+            ],
+            "mode": "sha256",
+            "sha256": "7f56026cba7260aa66f9377ba1da2103a793d4a469ce4ca421c081555b905759",
+            "length": 13,
+            "format_pattern": "/^GB\\d{3} \\d{4} \\d{2}$/",
+            "checksum": "gb_vat_mod97"
+        },
+        {
+            "id": "id-en-gb-vat-branch",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "vat",
+            "args": [
+                "branch"
+            ],
+            "mode": "sha256",
+            "sha256": "0a5870506ebb6a647e6eb3f4263d71a432c4c8b8e4591d4b0e394d122eaabac0",
+            "length": 17,
+            "format_pattern": "/^GB\\d{3} \\d{4} \\d{2} \\d{3}$/",
+            "checksum": "gb_vat_mod97"
+        },
+        {
+            "id": "id-en-gb-vat-gov",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "vat",
+            "args": [
+                "gov"
+            ],
+            "mode": "sha256",
+            "sha256": "ffc0677c3cb24d9235a285bd82b05cd6db00478c1ff923af2fbeab28175b4ddd",
+            "length": 7,
+            "format_pattern": "/^GBGD\\d{3}$/",
+            "checksum": "gb_vat_mod97"
+        },
+        {
+            "id": "id-en-gb-vat-health",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "vat",
+            "args": [
+                "health"
+            ],
+            "mode": "sha256",
+            "sha256": "db80432ce67b8dca45fdf1708936f15def3cc85bf2395856f6fd70e9b5df1bd5",
+            "length": 7,
+            "format_pattern": "/^GBHA\\d{3}$/",
+            "checksum": "gb_vat_mod97"
+        },
+        {
+            "id": "id-en-gb-bank-account",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "bankAccountNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "e7ac6c128a673761519c4af9ea2f3900f890b7de99b30d8a574b72a01d71c79b",
+            "length": 22,
+            "format_pattern": "/^GB\\d{2}[A-Z]{4}\\d{14}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "id-nl-nl-bsn",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "idNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "91b3997453e38c1ec40205781b175804f7106fde146c526cd307b785be29fa38",
+            "length": 9,
+            "format_pattern": "/^\\d{9}$/",
+            "checksum": "bsn_11"
+        },
+        {
+            "id": "id-nl-nl-bsn-seed-99",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 99,
+            "method": "idNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "dc1412895f2577a7d778d5a3ac4ca0b55bcbb1d3915393aad51933f069660e2c",
+            "length": 9,
+            "format_pattern": "/^\\d{9}$/",
+            "checksum": "bsn_11"
+        },
+        {
+            "id": "id-nl-nl-vat",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "vat",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "9eb81c5a06b02af8917eaea7e44434dae82418d18e747225544a5fe6f75927f8",
+            "length": 14,
+            "format_pattern": "/^NL\\d{9}B\\d{2}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "id-nl-nl-btw",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "btw",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "9eb81c5a06b02af8917eaea7e44434dae82418d18e747225544a5fe6f75927f8",
+            "length": 14,
+            "format_pattern": "/^NL\\d{9}B\\d{2}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "id-nl-nl-bank-account",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "bankAccountNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "ab46fe5c71896464b6407f3fa8a5a34ee50baa3336d58d21178696f44cf95358",
+            "length": 18,
+            "format_pattern": "/^NL\\d{2}[A-Z]{4}\\d{10}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "id-nl-be-vat-spaced",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "vat",
+            "args": [
+                true
+            ],
+            "mode": "sha256",
+            "sha256": "cd66e00302e68745d8df150abb499621d3e454745b89e871abe6f07a08ffbe29",
+            "length": 13,
+            "format_pattern": "/^BE 0\\d{9}$/",
+            "checksum": "be_vat_mod97"
+        },
+        {
+            "id": "id-nl-be-vat-compact",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "vat",
+            "args": [
+                false
+            ],
+            "mode": "sha256",
+            "sha256": "591cafe5a852d3fc8912d24ae98d24da6f7bbaacc727d764988f61d48f521dec",
+            "length": 12,
+            "format_pattern": "/^BE0\\d{9}$/",
+            "checksum": "be_vat_mod97"
+        },
+        {
+            "id": "id-nl-be-bank-account",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "bankAccountNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "d7b5466827f549b8355e0eb58ccaa1654e31301e7b3db097cd772dba905e7e63",
+            "length": 16,
+            "format_pattern": "/^BE\\d{14}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "id-fr-be-vat-spaced",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "vat",
+            "args": [
+                true
+            ],
+            "mode": "sha256",
+            "sha256": "b1163ad7bcd2828b7c440b47fe92175a0cea1922c40850827937f61d055336df",
+            "length": 13,
+            "format_pattern": "/^BE 0\\d{9}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "id-fr-be-vat-compact",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "vat",
+            "args": [
+                false
+            ],
+            "mode": "sha256",
+            "sha256": "88365f2e923f91342f72536a0267312855b5edef799450db826440a72125efee",
+            "length": 12,
+            "format_pattern": "/^BE0\\d{9}$/",
+            "checksum": "none"
+        },
+        {
+            "id": "id-fr-be-bank-account",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "bankAccountNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "d7b5466827f549b8355e0eb58ccaa1654e31301e7b3db097cd772dba905e7e63",
+            "length": 16,
+            "format_pattern": "/^BE\\d{14}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "id-fr-fr-nir-any",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "nir",
+            "args": [
+                null,
+                false
+            ],
+            "mode": "sha256",
+            "sha256": "dfe1c7456729f90785d5c514fdfb7ac31e05e4f53bf0138e29d8e8663669f5ac",
+            "length": 15,
+            "format_pattern": "/^[12]\\d{4}(?:\\d{2}|2[AB])\\d{8}$/",
+            "checksum": "fr_nir_mod97"
+        },
+        {
+            "id": "id-fr-fr-nir-male-formatted",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "nir",
+            "args": [
+                "male",
+                true
+            ],
+            "mode": "sha256",
+            "sha256": "00264a6450442aeed3df108f550b6a74f7e40ddaa580d58add9f2b8c893904ac",
+            "length": 21,
+            "format_pattern": "/^1 \\d{2} \\d{2} (?:\\d{2}|2[AB]) \\d{3} \\d{3} \\d{2}$/",
+            "checksum": "fr_nir_mod97"
+        },
+        {
+            "id": "id-fr-fr-nir-female",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "nir",
+            "args": [
+                "female",
+                false
+            ],
+            "mode": "sha256",
+            "sha256": "be828345b4be5d7cb558be0be6ff806c97e28c46c6e19c7b4a8d0669aaaed5e8",
+            "length": 15,
+            "format_pattern": "/^2\\d{4}(?:\\d{2}|2[AB])\\d{8}$/",
+            "checksum": "fr_nir_mod97"
+        },
+        {
+            "id": "id-fr-fr-siren-formatted",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "siren",
+            "args": [
+                true
+            ],
+            "mode": "sha256",
+            "sha256": "05ee7ff904f36f856ceb1d2a0a7c5fe15674f8fd5842872cddafb1a445161d57",
+            "length": 11,
+            "format_pattern": "/^\\d{3} \\d{3} \\d{3}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "id-fr-fr-siren-raw",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "siren",
+            "args": [
+                false
+            ],
+            "mode": "sha256",
+            "sha256": "6086798b269a7c3f3870bbcfa6a2399cf8134b1b6313d9db332667f77ad33be2",
+            "length": 9,
+            "format_pattern": "/^\\d{9}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "id-fr-fr-siret-formatted",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "siret",
+            "args": [
+                true
+            ],
+            "mode": "sha256",
+            "sha256": "1e5eaba62e0f5126b0b6f3b142a5c7e03c83b243db9d97750ca5b8c10842561c",
+            "length": 17,
+            "format_pattern": "/^\\d{3} \\d{3} \\d{3} \\d{5}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "id-fr-fr-siret-raw",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "siret",
+            "args": [
+                false
+            ],
+            "mode": "sha256",
+            "sha256": "02eb33ac7004fcc3b7c8517577532ac93375070709ec891a9d46c90a6e50df1f",
+            "length": 14,
+            "format_pattern": "/^\\d{14}$/",
+            "checksum": "luhn"
+        },
+        {
+            "id": "id-fr-fr-vat-spaced",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "vat",
+            "args": [
+                true
+            ],
+            "mode": "sha256",
+            "sha256": "d0245aae3fbfaf3057ba6e3a35ccc4bde94de4fcdfde047ef6d3035b66d15d5c",
+            "length": 17,
+            "format_pattern": "/^FR \\d{2} \\d{3} \\d{3} \\d{3}$/",
+            "checksum": "fr_vat_mod97"
+        },
+        {
+            "id": "id-fr-fr-vat-compact",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "vat",
+            "args": [
+                false
+            ],
+            "mode": "sha256",
+            "sha256": "5322c7ad335375dafa1779231c5e75c68f495b09fe4836f99e536b3f4468a1c2",
+            "length": 13,
+            "format_pattern": "/^FR\\d{11}$/",
+            "checksum": "fr_vat_mod97"
+        },
+        {
+            "id": "id-fr-fr-bank-account",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "bankAccountNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "f9a2dfbccb9a03e23a318af2cc6f1a72ffda9fce41c6aa2d42f8bf547fc3640c",
+            "length": 27,
+            "format_pattern": "/^FR\\d{12}[A-Z0-9]{11}\\d{2}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "id-de-de-bank-account",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "bankAccountNumber",
+            "args": [],
+            "mode": "sha256",
+            "sha256": "8f534ccc44efd51c5369b714c1a3901b974f86b99074f6408fab409b5d060339",
+            "length": 22,
+            "format_pattern": "/^DE\\d{20}$/",
+            "checksum": "iban_mod97"
+        },
+        {
+            "id": "id-nl-be-rrn-male",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "rrn",
+            "args": [
+                "male"
+            ],
+            "mode": "invariant",
+            "length": 11,
+            "format_pattern": "/^\\d{11}$/",
+            "checksum": "be_rrn_mod97",
+            "gender_seq_parity": 1
+        },
+        {
+            "id": "id-nl-be-rrn-female",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "rrn",
+            "args": [
+                "female"
+            ],
+            "mode": "invariant",
+            "length": 11,
+            "format_pattern": "/^\\d{11}$/",
+            "checksum": "be_rrn_mod97",
+            "gender_seq_parity": 0
+        }
+    ]
+}

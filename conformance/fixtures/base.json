@@ -1,0 +1,438 @@
+{
+    "format_version": 1,
+    "cases": [
+        {
+            "id": "base-random-digit",
+            "ability": "base.random_digit",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomDigit",
+            "args": [],
+            "mode": "plain",
+            "expected": 2
+        },
+        {
+            "id": "base-random-digit-not-null",
+            "ability": "base.random_digit_not_null",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomDigitNotNull",
+            "args": [],
+            "mode": "plain",
+            "expected": 7
+        },
+        {
+            "id": "base-random-digit-not-zero",
+            "ability": "base.random_digit_not_zero",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomDigitNotZero",
+            "args": [],
+            "mode": "plain",
+            "expected": 7
+        },
+        {
+            "id": "base-random-digit-not-5",
+            "ability": "base.random_digit_not",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomDigitNot",
+            "args": [
+                5
+            ],
+            "mode": "plain",
+            "expected": 7
+        },
+        {
+            "id": "base-random-number-default",
+            "ability": "base.random_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomNumber",
+            "args": [],
+            "mode": "plain",
+            "expected": 1126067
+        },
+        {
+            "id": "base-random-number-5-strict",
+            "ability": "base.random_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomNumber",
+            "args": [
+                5,
+                true
+            ],
+            "mode": "plain",
+            "expected": 77542
+        },
+        {
+            "id": "base-random-number-5-loose",
+            "ability": "base.random_number",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomNumber",
+            "args": [
+                5,
+                false
+            ],
+            "mode": "plain",
+            "expected": 37542
+        },
+        {
+            "id": "base-random-float-default",
+            "ability": "base.random_float",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomFloat",
+            "args": [],
+            "mode": "plain",
+            "expected": 105246.08
+        },
+        {
+            "id": "base-random-float-2-10-20",
+            "ability": "base.random_float",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomFloat",
+            "args": [
+                2,
+                10,
+                20
+            ],
+            "mode": "plain",
+            "expected": 17.49
+        },
+        {
+            "id": "base-random-float-swapped",
+            "ability": "base.random_float",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomFloat",
+            "args": [
+                3,
+                50,
+                10
+            ],
+            "mode": "plain",
+            "expected": 39.963
+        },
+        {
+            "id": "base-number-between-default",
+            "ability": "base.number_between",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "numberBetween",
+            "args": [],
+            "mode": "plain",
+            "expected": 1608637542
+        },
+        {
+            "id": "base-number-between-neg",
+            "ability": "base.number_between",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "numberBetween",
+            "args": [
+                -50,
+                50
+            ],
+            "mode": "plain",
+            "expected": -12
+        },
+        {
+            "id": "base-number-between-swapped",
+            "ability": "base.number_between",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "numberBetween",
+            "args": [
+                100,
+                10
+            ],
+            "mode": "plain",
+            "expected": 67
+        },
+        {
+            "id": "base-passthrough",
+            "ability": "base.passthrough",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "passthrough",
+            "args": [
+                "hello"
+            ],
+            "mode": "plain",
+            "expected": "hello"
+        },
+        {
+            "id": "base-random-letter",
+            "ability": "base.random_letter",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomLetter",
+            "args": [],
+            "mode": "plain",
+            "expected": "s"
+        },
+        {
+            "id": "base-random-ascii",
+            "ability": "base.random_ascii",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomAscii",
+            "args": [],
+            "mode": "plain",
+            "expected": "A"
+        },
+        {
+            "id": "base-random-element",
+            "ability": "base.random_element",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomElement",
+            "args": [
+                [
+                    "alpha",
+                    "beta",
+                    "gamma",
+                    "delta"
+                ]
+            ],
+            "mode": "plain",
+            "expected": "gamma"
+        },
+        {
+            "id": "base-random-elements-unique",
+            "ability": "base.random_elements",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomElements",
+            "args": [
+                [
+                    "a",
+                    "b",
+                    "c",
+                    "d",
+                    "e"
+                ],
+                3,
+                false
+            ],
+            "mode": "plain",
+            "expected": [
+                "c",
+                "b",
+                "e"
+            ]
+        },
+        {
+            "id": "base-random-elements-dups",
+            "ability": "base.random_elements",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomElements",
+            "args": [
+                [
+                    "a",
+                    "b",
+                    "c"
+                ],
+                5,
+                true
+            ],
+            "mode": "plain",
+            "expected": [
+                "a",
+                "c",
+                "b",
+                "b",
+                "a"
+            ]
+        },
+        {
+            "id": "base-random-elements-random-count",
+            "ability": "base.random_elements",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomElements",
+            "args": [
+                [
+                    "a",
+                    "b",
+                    "c",
+                    "d"
+                ],
+                null,
+                false
+            ],
+            "mode": "plain",
+            "expected": [
+                "d",
+                "a",
+                "c"
+            ]
+        },
+        {
+            "id": "base-random-key",
+            "ability": "base.random_key",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomKey",
+            "args": [
+                {
+                    "k1": 1,
+                    "k2": 2,
+                    "k3": 3,
+                    "k4": 4
+                }
+            ],
+            "mode": "plain",
+            "expected": "k3"
+        },
+        {
+            "id": "base-shuffle-array",
+            "ability": "base.shuffle",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "shuffleArray",
+            "args": [
+                [
+                    "one",
+                    "two",
+                    "three",
+                    "four",
+                    "five"
+                ]
+            ],
+            "mode": "plain",
+            "expected": [
+                "four",
+                "one",
+                "three",
+                "two",
+                "five"
+            ]
+        },
+        {
+            "id": "base-shuffle-string-utf8",
+            "ability": "base.shuffle",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "shuffleString",
+            "args": [
+                "café-über"
+            ],
+            "mode": "plain",
+            "expected": "ücfbera-é"
+        },
+        {
+            "id": "base-numerify",
+            "ability": "base.numerify",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "numerify",
+            "args": [
+                "INV-####-%%"
+            ],
+            "mode": "plain",
+            "expected": "INV-7542-68"
+        },
+        {
+            "id": "base-numerify-long",
+            "ability": "base.numerify",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "numerify",
+            "args": [
+                "CODE-############"
+            ],
+            "mode": "plain",
+            "expected": "CODE-608637542067"
+        },
+        {
+            "id": "base-lexify",
+            "ability": "base.lexify",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "lexify",
+            "args": [
+                "id-????-??"
+            ],
+            "mode": "plain",
+            "expected": "id-svge-el"
+        },
+        {
+            "id": "base-bothify",
+            "ability": "base.bothify",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "bothify",
+            "args": [
+                "##-??-****"
+            ],
+            "mode": "plain",
+            "expected": "02-lw-u6sh"
+        },
+        {
+            "id": "base-asciify",
+            "ability": "base.asciify",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "asciify",
+            "args": [
+                "pw-******"
+            ],
+            "mode": "plain",
+            "expected": "pw-A0)oW^"
+        },
+        {
+            "id": "base-regexify-class",
+            "ability": "base.regexify",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "regexify",
+            "args": [
+                "[A-Z]{3}-[0-9]{2,4}-(foo|bar)"
+            ],
+            "mode": "plain",
+            "expected": "LWU-038-foo"
+        },
+        {
+            "id": "base-regexify-anchors-quantifiers",
+            "ability": "base.regexify",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "regexify",
+            "args": [
+                "/^[a-f]{4}\\d{2}\\w+$/"
+            ],
+            "mode": "plain",
+            "expected": "fece84h"
+        },
+        {
+            "id": "base-to-lower",
+            "ability": "base.case",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "toLower",
+            "args": [
+                "ÜBER CAFÉ"
+            ],
+            "mode": "plain",
+            "expected": "über café"
+        },
+        {
+            "id": "base-to-upper",
+            "ability": "base.case",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "toUpper",
+            "args": [
+                "über café"
+            ],
+            "mode": "plain",
+            "expected": "ÜBER CAFÉ"
+        }
+    ]
+}

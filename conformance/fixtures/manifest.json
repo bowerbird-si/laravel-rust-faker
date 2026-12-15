@@ -1,0 +1,27 @@
+{
+    "format_version": 1,
+    "generator": "conformance/php/generate.php",
+    "php": "8.5.12",
+    "packages": {
+        "fakerphp/faker": "v1.24.1",
+        "psr/container": "2.0.2",
+        "symfony/deprecation-contracts": "v3.8.1"
+    },
+    "extensions": {
+        "dom": true,
+        "intl": false,
+        "mbstring": true
+    },
+    "timezone": "UTC",
+    "fixed_now": 1700000000,
+    "synthetic_data_policy": "sha256_only_for_personal_identifiers",
+    "case_count": 383,
+    "files": [
+        "rng.json",
+        "modifiers.json",
+        "base.json",
+        "core-providers.json",
+        "personal-identifiers.json",
+        "locales.json"
+    ]
+}

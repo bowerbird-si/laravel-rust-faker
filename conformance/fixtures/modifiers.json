@@ -1,0 +1,128 @@
+{
+    "format_version": 1,
+    "cases": [
+        {
+            "id": "modifier-unique-digits-and-overflow",
+            "ability": "generator.unique",
+            "locale": "en_US",
+            "seed": 42,
+            "mode": "plain",
+            "expected": {
+                "values": [
+                    2,
+                    7,
+                    6,
+                    4,
+                    5,
+                    0,
+                    3,
+                    8,
+                    1,
+                    9
+                ],
+                "overflow_on_11th": true
+            }
+        },
+        {
+            "id": "modifier-unique-reset",
+            "ability": "generator.unique",
+            "locale": "en_US",
+            "seed": 42,
+            "mode": "plain",
+            "expected": {
+                "first3": [
+                    2,
+                    7,
+                    6
+                ],
+                "after_reset": [
+                    4,
+                    6
+                ]
+            }
+        },
+        {
+            "id": "modifier-optional-weights",
+            "ability": "generator.optional",
+            "locale": "en_US",
+            "seed": 101,
+            "mode": "plain",
+            "expected": {
+                "weight_0_5": [
+                    7,
+                    6,
+                    null,
+                    3,
+                    null,
+                    5,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                ],
+                "weight_0_0_default": -1,
+                "weight_1_0": 7
+            }
+        },
+        {
+            "id": "modifier-valid-even-and-overflow",
+            "ability": "generator.valid",
+            "locale": "en_US",
+            "seed": 77,
+            "mode": "plain",
+            "expected": {
+                "evens": [
+                    8,
+                    6,
+                    2,
+                    2,
+                    6,
+                    6,
+                    0,
+                    2
+                ],
+                "overflow_on_impossible": true
+            }
+        },
+        {
+            "id": "generator-parse-template",
+            "ability": "generator.parse",
+            "locale": "en_US",
+            "seed": 55,
+            "method": "parse",
+            "args": [
+                "{{firstNameMale}} {{lastName}} from {{city}}"
+            ],
+            "mode": "plain",
+            "expected": "Blaise Sipes from Hamillville"
+        },
+        {
+            "id": "version-semver-basic",
+            "ability": "version.semver",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "semver",
+            "args": [
+                false,
+                false
+            ],
+            "mode": "plain",
+            "expected": "2.67.76"
+        },
+        {
+            "id": "version-semver-prerelease",
+            "ability": "version.semver",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "semver",
+            "args": [
+                true,
+                false
+            ],
+            "mode": "plain",
+            "expected": "2.67.76"
+        }
+    ]
+}
