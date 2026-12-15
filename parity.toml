@@ -5,7 +5,7 @@ schema = 1
 [upstream]
 package = "fakerphp/faker"
 version = "1.24.1"
-commit = "e0ee18eb1e6dc3cda3ce9fd97e5a0689a88a64b5"     # the full commit SHA of that release
+commit = "e0ee18eb1e6dc3cda3ce9fd97e5a0689a88a64b5"
 license = "MIT"
 url = "https://github.com/FakerPHP/Faker"
 
@@ -16,6 +16,8 @@ php = "8.4"
 
 [environment.packages]
 "fakerphp/faker" = "v1.24.1"
+"psr/container" = "2.0.2"
+"symfony/deprecation-contracts" = "v3.8.1"
 
 [regenerate]
 setup = "install-php-extensions @composer >/dev/null"
@@ -23,19 +25,1005 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 383
 source = "self"
 
 [parity]
-level = "partial"
+level = "core"
 verified = 2026-12-15
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# ---------------------------------------------------------------------------
+# PRNG and Generator modifiers
+# ---------------------------------------------------------------------------
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of fakerphp/faker"
-status = "planned"
+id = "rng.mt_rand"
+upstream = "mt_srand($seed, MT_RAND_MT19937) / mt_rand()"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::rng_sequences_match_php_fixtures",
+  "conformance/fixtures/rng.json#rng-raw-seed-42",
+  "conformance/fixtures/rng.json#rng-raw-seed-neg1",
+]
+
+[[ability]]
+id = "rng.mt_rand_range"
+upstream = "mt_rand($min, $max) 32-bit and 64-bit unbiased range scaling"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::rng_sequences_match_php_fixtures",
+  "conformance/fixtures/rng.json#rng-range-0-9",
+  "conformance/fixtures/rng.json#rng-range-64bit-pos",
+  "conformance/fixtures/rng.json#rng-range-64bit-signed",
+]
+
+[[ability]]
+id = "generator.seed"
+upstream = "Generator::seed($seed = null)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::modifiers_match_php_fixtures",
+  "crates/laravel-rust-faker/tests/adapter.rs::fake_helpers_are_deterministic_when_seeded",
+]
+
+[[ability]]
+id = "generator.unique"
+upstream = "Generator::unique($reset = false, $maxRetries = 10000)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::modifiers_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/security_bounds.rs::unique_overflow_is_bounded",
+  "conformance/fixtures/modifiers.json#modifier-unique-digits-and-overflow",
+  "conformance/fixtures/modifiers.json#modifier-unique-reset",
+]
+
+[[ability]]
+id = "generator.optional"
+upstream = "Generator::optional($weight = 0.5, $default = null)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::modifiers_match_php_fixtures",
+  "conformance/fixtures/modifiers.json#modifier-optional-weights",
+]
+
+[[ability]]
+id = "generator.valid"
+upstream = "Generator::valid($validator = null, $maxRetries = 10000)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::modifiers_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/security_bounds.rs::valid_overflow_is_bounded",
+  "conformance/fixtures/modifiers.json#modifier-valid-even-and-overflow",
+]
+
+[[ability]]
+id = "generator.parse"
+upstream = "Generator::parse($string) and Generator::format($format)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::modifiers_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/security_bounds.rs::bad_locale_and_format_never_panic",
+  "conformance/fixtures/modifiers.json#generator-parse-template",
+]
+
+[[ability]]
+id = "version.semver"
+upstream = "Generator::semver($preRelease = false, $build = false)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::modifiers_match_php_fixtures",
+  "conformance/fixtures/modifiers.json#version-semver-basic",
+  "conformance/fixtures/modifiers.json#version-semver-prerelease",
+]
+
+# ---------------------------------------------------------------------------
+# Base provider
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "base.random_digit"
+upstream = "Base::randomDigit() / randomDigitNotNull() / randomDigitNotZero() / randomDigitNot($except)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::base_provider_matches_php_fixtures",
+  "conformance/fixtures/base.json#base-random-digit",
+  "conformance/fixtures/base.json#base-random-digit-not-null",
+  "conformance/fixtures/base.json#base-random-digit-not-zero",
+  "conformance/fixtures/base.json#base-random-digit-not-5",
+]
+
+[[ability]]
+id = "base.random_number"
+upstream = "Base::randomNumber($nbDigits = null, $strict = false)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::base_provider_matches_php_fixtures",
+  "conformance/fixtures/base.json#base-random-number-default",
+  "conformance/fixtures/base.json#base-random-number-5-strict",
+]
+
+[[ability]]
+id = "base.random_float"
+upstream = "Base::randomFloat($nbMaxDecimals = null, $min = 0, $max = null)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::base_provider_matches_php_fixtures",
+  "conformance/fixtures/base.json#base-random-float-default",
+  "conformance/fixtures/base.json#base-random-float-2-10-20",
+]
+
+[[ability]]
+id = "base.number_between"
+upstream = "Base::numberBetween($int1 = 0, $int2 = 2147483647)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::base_provider_matches_php_fixtures",
+  "conformance/fixtures/base.json#base-number-between-default",
+  "conformance/fixtures/base.json#base-number-between-neg",
+]
+
+[[ability]]
+id = "base.passthrough"
+upstream = "Base::passthrough($value)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::base_provider_matches_php_fixtures",
+  "conformance/fixtures/base.json#base-passthrough",
+]
+
+[[ability]]
+id = "base.random_chars"
+upstream = "Base::randomLetter() / randomAscii()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::base_provider_matches_php_fixtures",
+  "conformance/fixtures/base.json#base-random-letter",
+  "conformance/fixtures/base.json#base-random-ascii",
+]
+
+[[ability]]
+id = "base.collections"
+upstream = "Base::randomElement() / randomElements() / randomKey() / shuffle() / shuffleArray() / shuffleString()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::base_provider_matches_php_fixtures",
+  "conformance/fixtures/base.json#base-random-element",
+  "conformance/fixtures/base.json#base-random-elements-unique",
+  "conformance/fixtures/base.json#base-random-key",
+  "conformance/fixtures/base.json#base-shuffle-array",
+  "conformance/fixtures/base.json#base-shuffle-string-utf8",
+]
+
+[[ability]]
+id = "base.wildcards"
+upstream = "Base::numerify() / lexify() / bothify() / asciify()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::base_provider_matches_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/security_bounds.rs::regexify_bothify_asciify_bounds_enforced",
+  "conformance/fixtures/base.json#base-numerify",
+  "conformance/fixtures/base.json#base-lexify",
+  "conformance/fixtures/base.json#base-bothify",
+  "conformance/fixtures/base.json#base-asciify",
+]
+
+[[ability]]
+id = "base.regexify"
+upstream = "Base::regexify($regex = '')"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::base_provider_matches_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/security_bounds.rs::regexify_bothify_asciify_bounds_enforced",
+  "conformance/fixtures/base.json#base-regexify-class",
+  "conformance/fixtures/base.json#base-regexify-anchors-quantifiers",
+]
+
+[[ability]]
+id = "base.case"
+upstream = "Base::toLower() / toUpper()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::base_provider_matches_php_fixtures",
+  "conformance/fixtures/base.json#base-to-lower",
+  "conformance/fixtures/base.json#base-to-upper",
+]
+
+# ---------------------------------------------------------------------------
+# Core providers
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "lorem.all"
+upstream = "Lorem::word() / words() / sentence() / sentences() / paragraph() / paragraphs() / text()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "conformance/fixtures/core-providers.json#lorem-word",
+  "conformance/fixtures/core-providers.json#lorem-sentence-variable",
+  "conformance/fixtures/core-providers.json#lorem-paragraph-variable",
+  "conformance/fixtures/core-providers.json#lorem-text-long",
+]
+
+[[ability]]
+id = "person.core"
+upstream = "Person::name() / firstName() / firstNameMale() / firstNameFemale() / lastName() / title() / titleMale() / titleFemale()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::scoped_locales_match_php_fixtures",
+  "conformance/fixtures/locales.json#en-us-person-name",
+  "conformance/fixtures/locales.json#en-us-person-first-name-male",
+  "conformance/fixtures/locales.json#en-us-person-last-name",
+]
+
+[[ability]]
+id = "address.core"
+upstream = "Address::city() / streetName() / streetAddress() / buildingNumber() / postcode() / address() / country() / latitude() / longitude() / localCoordinates()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::scoped_locales_match_php_fixtures",
+  "conformance/fixtures/locales.json#en-us-address-address",
+  "conformance/fixtures/locales.json#en-us-address-postcode",
+  "conformance/fixtures/locales.json#en-us-address-local-coordinates",
+]
+
+[[ability]]
+id = "phone.core"
+upstream = "PhoneNumber::phoneNumber() / e164PhoneNumber() / imei()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::personal_identifiers_match_php_sha256_and_checksums",
+  "conformance/fixtures/personal-identifiers.json#phone-en-us",
+  "conformance/fixtures/personal-identifiers.json#phone-e164",
+  "conformance/fixtures/personal-identifiers.json#phone-imei",
+]
+
+[[ability]]
+id = "company.core"
+upstream = "Company::company() / companySuffix() / jobTitle()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::scoped_locales_match_php_fixtures",
+  "conformance/fixtures/locales.json#en-us-company-company",
+  "conformance/fixtures/locales.json#en-us-company-job-title",
+]
+
+[[ability]]
+id = "internet.core"
+upstream = "Internet::email() / safeEmail() / freeEmail() / companyEmail() / userName() / password() / domainName() / domainWord() / tld() / url() / slug() / ipv4() / ipv6() / localIpv4() / macAddress()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/conformance.rs::personal_identifiers_match_php_sha256_and_checksums",
+  "conformance/fixtures/core-providers.json#internet-url",
+  "conformance/fixtures/personal-identifiers.json#internet-email-en-us",
+  "conformance/fixtures/personal-identifiers.json#internet-ipv4",
+  "conformance/fixtures/personal-identifiers.json#internet-ipv6",
+  "conformance/fixtures/personal-identifiers.json#internet-mac-address",
+]
+
+[[ability]]
+id = "internet.transliterate_intl"
+upstream = "Internet::transliterate() switches to ICU Transliterator when ext-intl is loaded"
+status = "diverged"
+core = false
+reason = "Always uses Faker's built-in ASCII transliteration table (matching PHP without ext-intl) to keep output deterministic without ICU version drift."
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::personal_identifiers_match_php_sha256_and_checksums",
+  "conformance/fixtures/personal-identifiers.json#internet-username-de-de",
+]
+
+[[ability]]
+id = "datetime.core"
+upstream = "DateTime::unixTime() / dateTime() / dateTimeAD() / iso8601() / date() / time() / dateTimeBetween() / dateTimeInInterval() / dateTimeThisCentury() / dateTimeThisDecade() / dateTimeThisYear() / dateTimeThisMonth() / amPm() / dayOfMonth() / dayOfWeek() / month() / monthName() / year() / century() / timezone()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/security_bounds.rs::firefox_and_credit_card_expiration_respect_fixed_clock",
+  "conformance/fixtures/core-providers.json#datetime-unix-time",
+  "conformance/fixtures/core-providers.json#datetime-ad",
+  "conformance/fixtures/core-providers.json#datetime-between",
+  "conformance/fixtures/core-providers.json#datetime-timezone-nl",
+]
+
+[[ability]]
+id = "payment.core"
+upstream = "Payment::creditCardType() / creditCardNumber() / creditCardExpirationDate() / creditCardExpirationDateString() / creditCardDetails() / iban() / swiftBicNumber()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/conformance.rs::personal_identifiers_match_php_sha256_and_checksums",
+  "conformance/fixtures/core-providers.json#payment-credit-card-type",
+  "conformance/fixtures/personal-identifiers.json#payment-cc-visa",
+  "conformance/fixtures/personal-identifiers.json#payment-iban-nl",
+  "conformance/fixtures/personal-identifiers.json#payment-swift-bic-seed-42",
+]
+
+[[ability]]
+id = "color.core"
+upstream = "Color::hexColor() / safeHexColor() / rgbColorAsArray() / rgbColor() / rgbCssColor() / rgbaCssColor() / safeColorName() / colorName() / hslColor() / hslColorAsArray()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "conformance/fixtures/core-providers.json#color-hex",
+  "conformance/fixtures/core-providers.json#color-rgba-css",
+  "conformance/fixtures/core-providers.json#color-hsl",
+]
+
+[[ability]]
+id = "file.core"
+upstream = "File::mimeType() / fileExtension() / filePath() / file()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/security_bounds.rs::file_copy_works_and_rejects_bad_directories",
+  "conformance/fixtures/core-providers.json#file-mime-type",
+  "conformance/fixtures/core-providers.json#file-extension",
+]
+
+[[ability]]
+id = "uuid.uuid"
+upstream = "Uuid::uuid() (deterministic name-based UUID v3)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "conformance/fixtures/core-providers.json#uuid-v3",
+]
+
+[[ability]]
+id = "barcode.core"
+upstream = "Barcode::ean13() / ean8() / isbn10() / isbn13()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "conformance/fixtures/core-providers.json#barcode-ean13",
+  "conformance/fixtures/core-providers.json#barcode-ean8",
+  "conformance/fixtures/core-providers.json#barcode-isbn10",
+  "conformance/fixtures/core-providers.json#barcode-isbn13",
+]
+
+[[ability]]
+id = "misc.core"
+upstream = "Miscellaneous::boolean() / md5() / sha1() / sha256() / locale() / countryCode() / countryISOAlpha3() / languageCode() / currencyCode() / emoji()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "conformance/fixtures/core-providers.json#misc-boolean-50",
+  "conformance/fixtures/core-providers.json#misc-sha256",
+  "conformance/fixtures/core-providers.json#misc-emoji",
+]
+
+[[ability]]
+id = "medical.core"
+upstream = "Medical::bloodType() / bloodRh() / bloodGroup()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "conformance/fixtures/core-providers.json#medical-blood-group",
+]
+
+[[ability]]
+id = "text.markov"
+upstream = "Text::realText() / realTextBetween()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::scoped_locales_match_php_fixtures",
+  "conformance/fixtures/locales.json#en-us-text-real-text-160",
+  "conformance/fixtures/locales.json#nl-nl-text-real-text-160",
+]
+
+[[ability]]
+id = "user_agent.core"
+upstream = "UserAgent::userAgent() / chrome() / msedge() / firefox() / safari() / opera() / internetExplorer() / platform tokens"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/security_bounds.rs::firefox_and_credit_card_expiration_respect_fixed_clock",
+  "conformance/fixtures/core-providers.json#ua-chrome",
+  "conformance/fixtures/core-providers.json#ua-msedge",
+  "conformance/fixtures/core-providers.json#ua-safari",
+]
+
+[[ability]]
+id = "biased.core"
+upstream = "Biased::biasedNumberBetween($min, $max, $function)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "conformance/fixtures/core-providers.json#biased-sqrt",
+  "conformance/fixtures/core-providers.json#biased-linear-low",
+]
+
+[[ability]]
+id = "html_lorem.random_html"
+upstream = "HtmlLorem::randomHtml($maxDepth = 4, $maxWidth = 4)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "conformance/fixtures/core-providers.json#html-lorem-default",
+  "conformance/fixtures/core-providers.json#html-lorem-depth3",
+]
+
+[[ability]]
+id = "image.image_url"
+upstream = "Image::imageUrl($width, $height, $category, $randomize, $word, $gray, $format)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::core_providers_match_php_fixtures",
+  "conformance/fixtures/core-providers.json#image-url-default",
+  "conformance/fixtures/core-providers.json#image-url-custom",
+]
+
+[[ability]]
+id = "image.image"
+upstream = "Image::image() downloads a remote placeholder image over HTTP"
+status = "diverged"
+core = true
+reason = "Network access is disabled by design; image() returns FakerError::NetworkDisabled. Use image_url() to obtain placeholder URLs without network calls."
+tests = [
+  "crates/laravel-rust-faker-core/tests/security_bounds.rs::image_download_never_uses_network",
+]
+
+[[ability]]
+id = "orm.adapters"
+upstream = "Faker\\ORM\\{Doctrine,Propel,Propel2,CakePHP,Mandango,Spot} entity populators"
+status = "diverged"
+core = false
+reason = "PHP ORM-specific entity populators do not apply to Laravel for Rust; use FactoryFaker and FakerServiceProvider instead."
+tests = [
+  "crates/laravel-rust-faker/tests/adapter.rs::factory_faker_generates_repeatable_seeder_batches",
+]
+
+[[ability]]
+id = "laravel.adapter"
+upstream = "Laravel fake() helper, config('app.faker_locale'), and factory/seeder integration"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker/tests/adapter.rs::fake_helpers_are_deterministic_when_seeded",
+  "crates/laravel-rust-faker/tests/adapter.rs::service_provider_boots_and_resolves_faker_hub",
+]
+
+# ---------------------------------------------------------------------------
+# Scoped locales (covered, core = true)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "locale.en_us"
+upstream = "Faker\\Provider\\en_US\\{Person,Address,PhoneNumber,Company,Payment,Text}"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::scoped_locales_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/conformance.rs::personal_identifiers_match_php_sha256_and_checksums",
+  "conformance/fixtures/locales.json#en-us-person-name",
+  "conformance/fixtures/personal-identifiers.json#id-en-us-ssn",
+  "conformance/fixtures/personal-identifiers.json#id-en-us-ein",
+  "conformance/fixtures/personal-identifiers.json#id-en-us-bank-routing",
+]
+
+[[ability]]
+id = "locale.en_gb"
+upstream = "Faker\\Provider\\en_GB\\{Person,Address,PhoneNumber,Company,Internet,Payment}"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::scoped_locales_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/conformance.rs::personal_identifiers_match_php_sha256_and_checksums",
+  "conformance/fixtures/locales.json#en-gb-address-postcode",
+  "conformance/fixtures/personal-identifiers.json#id-en-gb-nino",
+  "conformance/fixtures/personal-identifiers.json#id-en-gb-vat-standard",
+]
+
+[[ability]]
+id = "locale.nl_nl"
+upstream = "Faker\\Provider\\nl_NL\\{Person,Address,PhoneNumber,Company,Internet,Payment,Color,Text}"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::scoped_locales_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/conformance.rs::personal_identifiers_match_php_sha256_and_checksums",
+  "conformance/fixtures/locales.json#nl-nl-company-company",
+  "conformance/fixtures/personal-identifiers.json#id-nl-nl-bsn",
+  "conformance/fixtures/personal-identifiers.json#id-nl-nl-vat",
+]
+
+[[ability]]
+id = "locale.nl_be"
+upstream = "Faker\\Provider\\nl_BE\\{Person,Address,PhoneNumber,Company,Internet,Payment,Text}"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::scoped_locales_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/conformance.rs::personal_identifiers_match_php_sha256_and_checksums",
+  "conformance/fixtures/locales.json#nl-be-address-postcode",
+  "conformance/fixtures/personal-identifiers.json#id-nl-be-rrn-male",
+  "conformance/fixtures/personal-identifiers.json#id-nl-be-vat-spaced",
+]
+
+[[ability]]
+id = "locale.fr_be"
+upstream = "Faker\\Provider\\fr_BE\\{Person,Address,PhoneNumber,Company,Internet,Payment,Color}"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::scoped_locales_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/conformance.rs::personal_identifiers_match_php_sha256_and_checksums",
+  "conformance/fixtures/locales.json#fr-be-address-province",
+  "conformance/fixtures/personal-identifiers.json#id-fr-be-vat-spaced",
+]
+
+[[ability]]
+id = "locale.fr_fr"
+upstream = "Faker\\Provider\\fr_FR\\{Person,Address,PhoneNumber,Company,Internet,Payment,Color,Text}"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::scoped_locales_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/conformance.rs::personal_identifiers_match_php_sha256_and_checksums",
+  "conformance/fixtures/locales.json#fr-fr-address-region",
+  "conformance/fixtures/personal-identifiers.json#id-fr-fr-nir-male-formatted",
+  "conformance/fixtures/personal-identifiers.json#id-fr-fr-siret-formatted",
+  "conformance/fixtures/personal-identifiers.json#id-fr-fr-vat-spaced",
+]
+
+[[ability]]
+id = "locale.de_de"
+upstream = "Faker\\Provider\\de_DE\\{Person,Address,PhoneNumber,Company,Internet,Payment,Text}"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-faker-core/tests/conformance.rs::scoped_locales_match_php_fixtures",
+  "crates/laravel-rust-faker-core/tests/conformance.rs::personal_identifiers_match_php_sha256_and_checksums",
+  "conformance/fixtures/locales.json#de-de-address-building-number",
+  "conformance/fixtures/locales.json#de-de-payment-bank",
+  "conformance/fixtures/personal-identifiers.json#phone-de-de-mobile",
+]
+
+# ---------------------------------------------------------------------------
+# Remaining upstream locales (planned follow-ups)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "locale.ar_eg"
+upstream = "Faker\\Provider\\ar_EG\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.ar_jo"
+upstream = "Faker\\Provider\\ar_JO\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.ar_sa"
+upstream = "Faker\\Provider\\ar_SA\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.at_at"
+upstream = "Faker\\Provider\\at_AT\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.bg_bg"
+upstream = "Faker\\Provider\\bg_BG\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.bn_bd"
+upstream = "Faker\\Provider\\bn_BD\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.cs_cz"
+upstream = "Faker\\Provider\\cs_CZ\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.da_dk"
+upstream = "Faker\\Provider\\da_DK\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.de_at"
+upstream = "Faker\\Provider\\de_AT\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.de_ch"
+upstream = "Faker\\Provider\\de_CH\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.el_cy"
+upstream = "Faker\\Provider\\el_CY\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.el_gr"
+upstream = "Faker\\Provider\\el_GR\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.en_au"
+upstream = "Faker\\Provider\\en_AU\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.en_ca"
+upstream = "Faker\\Provider\\en_CA\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.en_hk"
+upstream = "Faker\\Provider\\en_HK\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.en_in"
+upstream = "Faker\\Provider\\en_IN\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.en_ng"
+upstream = "Faker\\Provider\\en_NG\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.en_nz"
+upstream = "Faker\\Provider\\en_NZ\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.en_ph"
+upstream = "Faker\\Provider\\en_PH\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.en_sg"
+upstream = "Faker\\Provider\\en_SG\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.en_ug"
+upstream = "Faker\\Provider\\en_UG\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.en_za"
+upstream = "Faker\\Provider\\en_ZA\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.es_ar"
+upstream = "Faker\\Provider\\es_AR\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.es_es"
+upstream = "Faker\\Provider\\es_ES\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.es_pe"
+upstream = "Faker\\Provider\\es_PE\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.es_ve"
+upstream = "Faker\\Provider\\es_VE\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.et_ee"
+upstream = "Faker\\Provider\\et_EE\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.fa_ir"
+upstream = "Faker\\Provider\\fa_IR\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.fi_fi"
+upstream = "Faker\\Provider\\fi_FI\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.fr_ca"
+upstream = "Faker\\Provider\\fr_CA\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.fr_ch"
+upstream = "Faker\\Provider\\fr_CH\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.he_il"
+upstream = "Faker\\Provider\\he_IL\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.hr_hr"
+upstream = "Faker\\Provider\\hr_HR\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.hu_hu"
+upstream = "Faker\\Provider\\hu_HU\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.hy_am"
+upstream = "Faker\\Provider\\hy_AM\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.id_id"
+upstream = "Faker\\Provider\\id_ID\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.is_is"
+upstream = "Faker\\Provider\\is_IS\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.it_ch"
+upstream = "Faker\\Provider\\it_CH\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.it_it"
+upstream = "Faker\\Provider\\it_IT\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.ja_jp"
+upstream = "Faker\\Provider\\ja_JP\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.ka_ge"
+upstream = "Faker\\Provider\\ka_GE\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.kk_kz"
+upstream = "Faker\\Provider\\kk_KZ\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.ko_kr"
+upstream = "Faker\\Provider\\ko_KR\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.lt_lt"
+upstream = "Faker\\Provider\\lt_LT\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.lv_lv"
+upstream = "Faker\\Provider\\lv_LV\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.me_me"
+upstream = "Faker\\Provider\\me_ME\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.mn_mn"
+upstream = "Faker\\Provider\\mn_MN\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.ms_my"
+upstream = "Faker\\Provider\\ms_MY\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.nb_no"
+upstream = "Faker\\Provider\\nb_NO\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.ne_np"
+upstream = "Faker\\Provider\\ne_NP\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.pl_pl"
+upstream = "Faker\\Provider\\pl_PL\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.pt_br"
+upstream = "Faker\\Provider\\pt_BR\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.pt_pt"
+upstream = "Faker\\Provider\\pt_PT\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.ro_md"
+upstream = "Faker\\Provider\\ro_MD\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.ro_ro"
+upstream = "Faker\\Provider\\ro_RO\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.ru_ru"
+upstream = "Faker\\Provider\\ru_RU\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.sk_sk"
+upstream = "Faker\\Provider\\sk_SK\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.sl_si"
+upstream = "Faker\\Provider\\sl_SI\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.sr_cyrl_rs"
+upstream = "Faker\\Provider\\sr_Cyrl_RS\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.sr_latn_rs"
+upstream = "Faker\\Provider\\sr_Latn_RS\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.sr_rs"
+upstream = "Faker\\Provider\\sr_RS\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.sv_se"
+upstream = "Faker\\Provider\\sv_SE\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.th_th"
+upstream = "Faker\\Provider\\th_TH\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.tr_tr"
+upstream = "Faker\\Provider\\tr_TR\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.uk_ua"
+upstream = "Faker\\Provider\\uk_UA\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.vi_vn"
+upstream = "Faker\\Provider\\vi_VN\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.zh_cn"
+upstream = "Faker\\Provider\\zh_CN\\*"
+status = "planned"
+core = false
+
+[[ability]]
+id = "locale.zh_tw"
+upstream = "Faker\\Provider\\zh_TW\\*"
+status = "planned"
+core = false

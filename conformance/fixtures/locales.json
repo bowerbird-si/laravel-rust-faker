@@ -1,0 +1,1495 @@
+{
+    "format_version": 1,
+    "cases": [
+        {
+            "id": "en-us-person-name",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "name",
+            "args": [
+                null
+            ],
+            "mode": "plain",
+            "expected": "Yesenia Schroeder"
+        },
+        {
+            "id": "en-us-person-name-male",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "name",
+            "args": [
+                "male"
+            ],
+            "mode": "plain",
+            "expected": "Brown Schroeder"
+        },
+        {
+            "id": "en-us-person-name-female",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "name",
+            "args": [
+                "female"
+            ],
+            "mode": "plain",
+            "expected": "Yesenia Schroeder"
+        },
+        {
+            "id": "en-us-person-first-name",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "firstName",
+            "args": [
+                null
+            ],
+            "mode": "plain",
+            "expected": "Brown"
+        },
+        {
+            "id": "en-us-person-first-name-male",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "firstNameMale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Americo"
+        },
+        {
+            "id": "en-us-person-first-name-female",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "firstNameFemale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Meaghan"
+        },
+        {
+            "id": "en-us-person-last-name",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "lastName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Bashirian"
+        },
+        {
+            "id": "en-us-person-title",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "title",
+            "args": [
+                null
+            ],
+            "mode": "plain",
+            "expected": "Prof."
+        },
+        {
+            "id": "en-us-person-suffix",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "suffix",
+            "args": [],
+            "mode": "plain",
+            "expected": "V"
+        },
+        {
+            "id": "en-us-address-city",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "city",
+            "args": [],
+            "mode": "plain",
+            "expected": "Ilenemouth"
+        },
+        {
+            "id": "en-us-address-city-prefix",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "cityPrefix",
+            "args": [],
+            "mode": "plain",
+            "expected": "East"
+        },
+        {
+            "id": "en-us-address-city-suffix",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "citySuffix",
+            "args": [],
+            "mode": "plain",
+            "expected": "fort"
+        },
+        {
+            "id": "en-us-address-street-name",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "streetName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Ilene Plains"
+        },
+        {
+            "id": "en-us-address-street-suffix",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "streetSuffix",
+            "args": [],
+            "mode": "plain",
+            "expected": "Expressway"
+        },
+        {
+            "id": "en-us-address-street-address",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "streetAddress",
+            "args": [],
+            "mode": "plain",
+            "expected": "576 Emilie Prairie"
+        },
+        {
+            "id": "en-us-address-building-number",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "buildingNumber",
+            "args": [],
+            "mode": "plain",
+            "expected": "86067"
+        },
+        {
+            "id": "en-us-address-secondary-address",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "secondaryAddress",
+            "args": [],
+            "mode": "plain",
+            "expected": "Apt. 067"
+        },
+        {
+            "id": "en-us-address-postcode",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "postcode",
+            "args": [],
+            "mode": "plain",
+            "expected": "26067"
+        },
+        {
+            "id": "en-us-address-state",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "state",
+            "args": [],
+            "mode": "plain",
+            "expected": "New Jersey"
+        },
+        {
+            "id": "en-us-address-state-abbr",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "stateAbbr",
+            "args": [],
+            "mode": "plain",
+            "expected": "NH"
+        },
+        {
+            "id": "en-us-address-address",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "address",
+            "args": [],
+            "mode": "plain",
+            "expected": "1414 Dach Prairie Apt. 113\nColtville, LA 69315"
+        },
+        {
+            "id": "en-us-address-country",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "country",
+            "args": [],
+            "mode": "plain",
+            "expected": "Slovakia (Slovak Republic)"
+        },
+        {
+            "id": "en-us-address-latitude",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "latitude",
+            "args": [],
+            "mode": "plain",
+            "expected": -22.582779
+        },
+        {
+            "id": "en-us-address-longitude",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "longitude",
+            "args": [],
+            "mode": "plain",
+            "expected": -45.165559
+        },
+        {
+            "id": "en-us-address-local-coordinates",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "localCoordinates",
+            "args": [],
+            "mode": "plain",
+            "expected": {
+                "latitude": -22.582779,
+                "longitude": 106.755474
+            }
+        },
+        {
+            "id": "en-us-company-company",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "company",
+            "args": [],
+            "mode": "plain",
+            "expected": "Orn PLC"
+        },
+        {
+            "id": "en-us-company-company-suffix",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "companySuffix",
+            "args": [],
+            "mode": "plain",
+            "expected": "Inc"
+        },
+        {
+            "id": "en-us-company-job-title",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "jobTitle",
+            "args": [],
+            "mode": "plain",
+            "expected": "Ambulance Driver"
+        },
+        {
+            "id": "en-us-company-catch-phrase",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "catchPhrase",
+            "args": [],
+            "mode": "plain",
+            "expected": "Managed eco-centric help-desk"
+        },
+        {
+            "id": "en-us-company-bs",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "bs",
+            "args": [],
+            "mode": "plain",
+            "expected": "repurpose bricks-and-clicks vortals"
+        },
+        {
+            "id": "en-us-text-real-text-160",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "realText",
+            "args": [
+                160,
+                2
+            ],
+            "mode": "plain",
+            "expected": "I wish I could show you our cat Dinah: I think that very few little girls eat eggs quite as much as she had drunk half the bottle, she found a little nervous."
+        },
+        {
+            "id": "en-us-text-real-text-between-100",
+            "ability": "locale.en_us",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "realTextBetween",
+            "args": [
+                100,
+                160,
+                2
+            ],
+            "mode": "plain",
+            "expected": "I wish I could show you our cat Dinah: I think that very few little girls eat eggs quite as much as she had drunk half the bottle, she found a little nervous."
+        },
+        {
+            "id": "en-gb-person-name",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "name",
+            "args": [
+                null
+            ],
+            "mode": "plain",
+            "expected": "Isaac Wright"
+        },
+        {
+            "id": "en-gb-person-first-name-male",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "firstNameMale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Stefan"
+        },
+        {
+            "id": "en-gb-person-first-name-female",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "firstNameFemale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Candice"
+        },
+        {
+            "id": "en-gb-person-last-name",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "lastName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Bennett"
+        },
+        {
+            "id": "en-gb-address-city",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "city",
+            "args": [],
+            "mode": "plain",
+            "expected": "Sophiestad"
+        },
+        {
+            "id": "en-gb-address-street-name",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "streetName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Sophie Centers"
+        },
+        {
+            "id": "en-gb-address-street-address",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "streetAddress",
+            "args": [],
+            "mode": "plain",
+            "expected": "8 Ben Common"
+        },
+        {
+            "id": "en-gb-address-secondary-address",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "secondaryAddress",
+            "args": [],
+            "mode": "plain",
+            "expected": "Studio 67"
+        },
+        {
+            "id": "en-gb-address-county",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "county",
+            "args": [],
+            "mode": "plain",
+            "expected": "Caernarvonshire"
+        },
+        {
+            "id": "en-gb-address-postcode",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "postcode",
+            "args": [],
+            "mode": "plain",
+            "expected": "WR14 2YU"
+        },
+        {
+            "id": "en-gb-address-address",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "address",
+            "args": [],
+            "mode": "plain",
+            "expected": "Flat 14\nMatilda Pine\nLauraton\nCB22 7PT"
+        },
+        {
+            "id": "en-gb-company-company",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "company",
+            "args": [],
+            "mode": "plain",
+            "expected": "Wilson Ltd"
+        },
+        {
+            "id": "en-gb-company-company-suffix",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "companySuffix",
+            "args": [],
+            "mode": "plain",
+            "expected": "Ltd"
+        },
+        {
+            "id": "en-gb-company-job-title",
+            "ability": "locale.en_gb",
+            "locale": "en_GB",
+            "seed": 42,
+            "method": "jobTitle",
+            "args": [],
+            "mode": "plain",
+            "expected": "sed"
+        },
+        {
+            "id": "nl-nl-person-name",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "name",
+            "args": [
+                null
+            ],
+            "mode": "plain",
+            "expected": "Nova Willems"
+        },
+        {
+            "id": "nl-nl-person-first-name-male",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "firstNameMale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Jort"
+        },
+        {
+            "id": "nl-nl-person-first-name-female",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "firstNameFemale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Elif"
+        },
+        {
+            "id": "nl-nl-person-last-name",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "lastName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Ooms"
+        },
+        {
+            "id": "nl-nl-person-title",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "title",
+            "args": [
+                null
+            ],
+            "mode": "plain",
+            "expected": "dr.h.c."
+        },
+        {
+            "id": "nl-nl-person-prefix",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "prefix",
+            "args": [],
+            "mode": "plain",
+            "expected": "over"
+        },
+        {
+            "id": "nl-nl-person-suffix",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "suffix",
+            "args": [],
+            "mode": "plain",
+            "expected": "MPhil"
+        },
+        {
+            "id": "nl-nl-address-city",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "city",
+            "args": [],
+            "mode": "plain",
+            "expected": "Gasselte"
+        },
+        {
+            "id": "nl-nl-address-city-name",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "cityName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Schiedam"
+        },
+        {
+            "id": "nl-nl-address-street-name",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "streetName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Maashof"
+        },
+        {
+            "id": "nl-nl-address-street-address",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "streetAddress",
+            "args": [],
+            "mode": "plain",
+            "expected": "Willemsdreef 60-s"
+        },
+        {
+            "id": "nl-nl-address-building-number",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "buildingNumber",
+            "args": [],
+            "mode": "plain",
+            "expected": "867"
+        },
+        {
+            "id": "nl-nl-address-postcode",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "postcode",
+            "args": [],
+            "mode": "plain",
+            "expected": "3241BG"
+        },
+        {
+            "id": "nl-nl-address-state",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "state",
+            "args": [],
+            "mode": "plain",
+            "expected": "Noord-Holland"
+        },
+        {
+            "id": "nl-nl-address-address",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "address",
+            "args": [],
+            "mode": "plain",
+            "expected": "Bosweg 6\n3513GS IJzendijke"
+        },
+        {
+            "id": "nl-nl-address-country",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "country",
+            "args": [],
+            "mode": "plain",
+            "expected": "Moldavië"
+        },
+        {
+            "id": "nl-nl-company-company",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "company",
+            "args": [],
+            "mode": "plain",
+            "expected": "Broeken Park NV"
+        },
+        {
+            "id": "nl-nl-company-company-suffix",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "companySuffix",
+            "args": [],
+            "mode": "plain",
+            "expected": "IBC"
+        },
+        {
+            "id": "nl-nl-company-job-title",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "jobTitle",
+            "args": [],
+            "mode": "plain",
+            "expected": "Huurmoordenaar"
+        },
+        {
+            "id": "nl-nl-color-color-name",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "colorName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Limoengroen"
+        },
+        {
+            "id": "nl-nl-color-safe-color-name",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "safeColorName",
+            "args": [],
+            "mode": "plain",
+            "expected": "fuchsia"
+        },
+        {
+            "id": "nl-nl-text-real-text-160",
+            "ability": "locale.nl_nl",
+            "locale": "nl_NL",
+            "seed": 42,
+            "method": "realText",
+            "args": [
+                160,
+                2
+            ],
+            "mode": "plain",
+            "expected": "Dante voor, de Prediker en 't licht--kun je 't dan?\" Hij lachte weer. \"Om vooruit te komen aan den voet van 't trottoir zaten we in donker. De lamp was gaan."
+        },
+        {
+            "id": "nl-be-person-name",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "name",
+            "args": [
+                null
+            ],
+            "mode": "plain",
+            "expected": "Ilias Robert"
+        },
+        {
+            "id": "nl-be-person-first-name-male",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "firstNameMale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Jules"
+        },
+        {
+            "id": "nl-be-person-first-name-female",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "firstNameFemale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Jana"
+        },
+        {
+            "id": "nl-be-person-last-name",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "lastName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Devos"
+        },
+        {
+            "id": "nl-be-address-city",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "city",
+            "args": [],
+            "mode": "plain",
+            "expected": "Le Rœulx"
+        },
+        {
+            "id": "nl-be-address-city-name",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "cityName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Rochefort"
+        },
+        {
+            "id": "nl-be-address-street-name",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "streetName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Transtraat"
+        },
+        {
+            "id": "nl-be-address-street-address",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "streetAddress",
+            "args": [],
+            "mode": "plain",
+            "expected": "Roberthof 85"
+        },
+        {
+            "id": "nl-be-address-postcode",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "postcode",
+            "args": [],
+            "mode": "plain",
+            "expected": "6280"
+        },
+        {
+            "id": "nl-be-address-state",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "state",
+            "args": [],
+            "mode": "plain",
+            "expected": "Oost-Vlaanderen"
+        },
+        {
+            "id": "nl-be-address-address",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "address",
+            "args": [],
+            "mode": "plain",
+            "expected": "Gilsondreef 60\n 8850 Mesen"
+        },
+        {
+            "id": "nl-be-company-company",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "company",
+            "args": [],
+            "mode": "plain",
+            "expected": "Tran EBVBA"
+        },
+        {
+            "id": "nl-be-company-company-suffix",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "companySuffix",
+            "args": [],
+            "mode": "plain",
+            "expected": "NV"
+        },
+        {
+            "id": "nl-be-text-real-text-160",
+            "ability": "locale.nl_be",
+            "locale": "nl_BE",
+            "seed": 42,
+            "method": "realText",
+            "args": [
+                160,
+                2
+            ],
+            "mode": "plain",
+            "expected": "Ook zijne ooren gezien. En hij klom in den azijn. Doet zijn wambuis met fijngouden belegsels en met zulken grijnslach, dat ik er in als hagelsteenen. Klaas."
+        },
+        {
+            "id": "fr-be-person-name",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "name",
+            "args": [
+                null
+            ],
+            "mode": "plain",
+            "expected": "Xander Robert"
+        },
+        {
+            "id": "fr-be-person-first-name-male",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "firstNameMale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Dylan"
+        },
+        {
+            "id": "fr-be-person-first-name-female",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "firstNameFemale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Elisa"
+        },
+        {
+            "id": "fr-be-person-last-name",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "lastName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Devos"
+        },
+        {
+            "id": "fr-be-address-city",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "city",
+            "args": [],
+            "mode": "plain",
+            "expected": "Hal"
+        },
+        {
+            "id": "fr-be-address-city-name",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "cityName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Bouillon"
+        },
+        {
+            "id": "fr-be-address-street-name",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "streetName",
+            "args": [],
+            "mode": "plain",
+            "expected": "boulevard Robert"
+        },
+        {
+            "id": "fr-be-address-street-address",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "streetAddress",
+            "args": [],
+            "mode": "plain",
+            "expected": "chaussée Gilson 85"
+        },
+        {
+            "id": "fr-be-address-postcode",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "postcode",
+            "args": [],
+            "mode": "plain",
+            "expected": "6067"
+        },
+        {
+            "id": "fr-be-address-province",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "province",
+            "args": [],
+            "mode": "plain",
+            "expected": "Flandre orientale"
+        },
+        {
+            "id": "fr-be-address-address",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "address",
+            "args": [],
+            "mode": "plain",
+            "expected": "impasse Van Hoof 8\n 4950 Châtelet"
+        },
+        {
+            "id": "fr-be-company-company",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "company",
+            "args": [],
+            "mode": "plain",
+            "expected": "Tran Associations"
+        },
+        {
+            "id": "fr-be-company-company-suffix",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "companySuffix",
+            "args": [],
+            "mode": "plain",
+            "expected": "GEIE"
+        },
+        {
+            "id": "fr-be-company-catch-phrase",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "catchPhrase",
+            "args": [],
+            "mode": "plain",
+            "expected": "Le droit d'innover de manière sûre"
+        },
+        {
+            "id": "fr-be-color-color-name",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "colorName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Glauque"
+        },
+        {
+            "id": "fr-be-color-safe-color-name",
+            "ability": "locale.fr_be",
+            "locale": "fr_BE",
+            "seed": 42,
+            "method": "safeColorName",
+            "args": [],
+            "mode": "plain",
+            "expected": "bleu"
+        },
+        {
+            "id": "fr-fr-person-name",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "name",
+            "args": [
+                null
+            ],
+            "mode": "plain",
+            "expected": "Thibaut Gerard-Leroy"
+        },
+        {
+            "id": "fr-fr-person-first-name-male",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "firstNameMale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Jacques"
+        },
+        {
+            "id": "fr-fr-person-first-name-female",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "firstNameFemale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Valentine"
+        },
+        {
+            "id": "fr-fr-person-last-name",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "lastName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Laroche"
+        },
+        {
+            "id": "fr-fr-person-prefix",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "prefix",
+            "args": [],
+            "mode": "plain",
+            "expected": "Le"
+        },
+        {
+            "id": "fr-fr-address-city",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "city",
+            "args": [],
+            "mode": "plain",
+            "expected": "Payet-la-Forêt"
+        },
+        {
+            "id": "fr-fr-address-street-prefix",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "streetPrefix",
+            "args": [],
+            "mode": "plain",
+            "expected": "rue"
+        },
+        {
+            "id": "fr-fr-address-street-name",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "streetName",
+            "args": [],
+            "mode": "plain",
+            "expected": "chemin Gerard"
+        },
+        {
+            "id": "fr-fr-address-street-address",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "streetAddress",
+            "args": [],
+            "mode": "plain",
+            "expected": "boulevard de Leroy"
+        },
+        {
+            "id": "fr-fr-address-secondary-address",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "secondaryAddress",
+            "args": [],
+            "mode": "plain",
+            "expected": "Étage 067"
+        },
+        {
+            "id": "fr-fr-address-postcode",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "postcode",
+            "args": [],
+            "mode": "plain",
+            "expected": "26067"
+        },
+        {
+            "id": "fr-fr-address-region",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "region",
+            "args": [],
+            "mode": "plain",
+            "expected": "Hauts-de-France"
+        },
+        {
+            "id": "fr-fr-address-department",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "department",
+            "args": [],
+            "mode": "plain",
+            "expected": {
+                "38": "Isère"
+            }
+        },
+        {
+            "id": "fr-fr-address-department-name",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "departmentName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Isère"
+        },
+        {
+            "id": "fr-fr-address-department-number",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "departmentNumber",
+            "args": [],
+            "mode": "plain",
+            "expected": 38
+        },
+        {
+            "id": "fr-fr-address-address",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "address",
+            "args": [],
+            "mode": "plain",
+            "expected": "14, place de Couturier\n37113 Humbert"
+        },
+        {
+            "id": "fr-fr-address-country",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "country",
+            "args": [],
+            "mode": "plain",
+            "expected": "Chine (Rép. pop.)"
+        },
+        {
+            "id": "fr-fr-company-company",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "company",
+            "args": [],
+            "mode": "plain",
+            "expected": "Payet"
+        },
+        {
+            "id": "fr-fr-company-company-suffix",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "companySuffix",
+            "args": [],
+            "mode": "plain",
+            "expected": "S.A."
+        },
+        {
+            "id": "fr-fr-company-job-title",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "jobTitle",
+            "args": [],
+            "mode": "plain",
+            "expected": "Chef géographe"
+        },
+        {
+            "id": "fr-fr-company-catch-phrase",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "catchPhrase",
+            "args": [],
+            "mode": "plain",
+            "expected": "Le droit d'innover de manière sûre"
+        },
+        {
+            "id": "fr-fr-color-color-name",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "colorName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Glauque"
+        },
+        {
+            "id": "fr-fr-color-safe-color-name",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "safeColorName",
+            "args": [],
+            "mode": "plain",
+            "expected": "bleu"
+        },
+        {
+            "id": "fr-fr-text-real-text-160",
+            "ability": "locale.fr_fr",
+            "locale": "fr_FR",
+            "seed": 42,
+            "method": "realText",
+            "args": [
+                160,
+                2
+            ],
+            "mode": "plain",
+            "expected": "Mais un infini de passions journellement assouvies; et, à travers les allégations et les jeunes gens des villages les plus lointains. Mais une jeune femme que."
+        },
+        {
+            "id": "de-de-person-name",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "name",
+            "args": [
+                null
+            ],
+            "mode": "plain",
+            "expected": "Antonius Scherer B.Eng."
+        },
+        {
+            "id": "de-de-person-first-name-male",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "firstNameMale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Siegmund"
+        },
+        {
+            "id": "de-de-person-first-name-female",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "firstNameFemale",
+            "args": [],
+            "mode": "plain",
+            "expected": "Auguste"
+        },
+        {
+            "id": "de-de-person-last-name",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "lastName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Betz"
+        },
+        {
+            "id": "de-de-person-title",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "title",
+            "args": [
+                null
+            ],
+            "mode": "plain",
+            "expected": "Herr Prof. Dr."
+        },
+        {
+            "id": "de-de-person-suffix",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "suffix",
+            "args": [],
+            "mode": "plain",
+            "expected": "B.Eng."
+        },
+        {
+            "id": "de-de-address-city",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "city",
+            "args": [],
+            "mode": "plain",
+            "expected": "Herten"
+        },
+        {
+            "id": "de-de-address-city-name",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "cityName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Tuttlingen"
+        },
+        {
+            "id": "de-de-address-street-suffix-short",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "streetSuffixShort",
+            "args": [],
+            "mode": "plain",
+            "expected": "platz"
+        },
+        {
+            "id": "de-de-address-street-suffix-long",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "streetSuffixLong",
+            "args": [],
+            "mode": "plain",
+            "expected": "Gasse"
+        },
+        {
+            "id": "de-de-address-street-name",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "streetName",
+            "args": [],
+            "mode": "plain",
+            "expected": "Buschstr."
+        },
+        {
+            "id": "de-de-address-building-number",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "buildingNumber",
+            "args": [],
+            "mode": "plain",
+            "expected": "867"
+        },
+        {
+            "id": "de-de-address-street-address",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "streetAddress",
+            "args": [],
+            "mode": "plain",
+            "expected": "Timo-Bayer-Allee 54b"
+        },
+        {
+            "id": "de-de-address-postcode",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "postcode",
+            "args": [],
+            "mode": "plain",
+            "expected": "26067"
+        },
+        {
+            "id": "de-de-address-state",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "state",
+            "args": [],
+            "mode": "plain",
+            "expected": "Hessen"
+        },
+        {
+            "id": "de-de-address-address",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "address",
+            "args": [],
+            "mode": "plain",
+            "expected": "Seidelstr. 8c\n89014 Emmerich am Rhein"
+        },
+        {
+            "id": "de-de-address-country",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "country",
+            "args": [],
+            "mode": "plain",
+            "expected": "Chile"
+        },
+        {
+            "id": "de-de-company-company",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "company",
+            "args": [],
+            "mode": "plain",
+            "expected": "Busch"
+        },
+        {
+            "id": "de-de-company-company-suffix",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "companySuffix",
+            "args": [],
+            "mode": "plain",
+            "expected": "GmbH & Co. KG"
+        },
+        {
+            "id": "de-de-company-job-title",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "jobTitle",
+            "args": [],
+            "mode": "plain",
+            "expected": "Vorsitzender der Geschäftsführung"
+        },
+        {
+            "id": "de-de-payment-bank",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "bank",
+            "args": [],
+            "mode": "plain",
+            "expected": "Sparkasse Nürnberg"
+        },
+        {
+            "id": "de-de-text-real-text-160",
+            "ability": "locale.de_de",
+            "locale": "de_DE",
+            "seed": 42,
+            "method": "realText",
+            "args": [
+                160,
+                2
+            ],
+            "mode": "plain",
+            "expected": "Anfang unserer Bekanntschaft die wechselseitige Neigung zu diesem Plätzchen entdeckten, das wahrhaftig eins von den Kindern weiter geworden ist. Ich saß, ganz."
+        }
+    ]
+}

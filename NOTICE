@@ -1,13 +1,23 @@
 laravel-rust-faker
 Copyright (c) 2026 Bowerbird SI. MIT License (see LICENSE).
 
-This software reproduces the behaviour of, and includes code translated from, the following project.
-That code remains under the project's licence, whose notice follows.
+This software reproduces the behaviour of, and includes code, locale word lists,
+format tables, and public-domain Markov corpus texts translated or extracted from,
+the following project. That material remains under the project's licence, whose
+notice follows.
 
 --------------------------------------------------------------------------------
 fakerphp/faker v1.24.1
 https://github.com/FakerPHP/Faker
 Licence: MIT
+
+Commit: e0ee18eb1e6dc3cda3ce9fd97e5a0689a88a64b5
+Includes locale word lists and format data for en_US, en_GB, nl_NL, nl_BE,
+fr_BE, fr_FR, and de_DE, as well as the core provider tables (Lorem, Color,
+File MIME types, Miscellaneous ISO/emoji/locale tables, PhoneNumber E.164
+formats, Payment card/IBAN tables, UserAgent tokens, and Internet ASCII
+transliteration tables) and public-domain literary base texts used by the Text
+provider (en_US, nl_NL, nl_BE, fr_FR, de_DE).
 
 Copyright (c) 2011 François Zaninotto
 Portions Copyright (c) 2008 Caius Durling

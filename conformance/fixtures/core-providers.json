@@ -1,0 +1,1093 @@
+{
+    "format_version": 1,
+    "cases": [
+        {
+            "id": "lorem-word",
+            "ability": "lorem.word",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "word",
+            "args": [],
+            "mode": "plain",
+            "expected": "id"
+        },
+        {
+            "id": "lorem-words-array",
+            "ability": "lorem.words",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "words",
+            "args": [
+                4,
+                false
+            ],
+            "mode": "plain",
+            "expected": [
+                "id",
+                "sed",
+                "voluptatum",
+                "dolorem"
+            ]
+        },
+        {
+            "id": "lorem-words-text",
+            "ability": "lorem.words",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "words",
+            "args": [
+                4,
+                true
+            ],
+            "mode": "plain",
+            "expected": "id sed voluptatum dolorem"
+        },
+        {
+            "id": "lorem-sentence-variable",
+            "ability": "lorem.sentence",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "sentence",
+            "args": [
+                6,
+                true
+            ],
+            "mode": "plain",
+            "expected": "Sed voluptatum dolorem commodi deleniti velit est vel."
+        },
+        {
+            "id": "lorem-sentence-fixed",
+            "ability": "lorem.sentence",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "sentence",
+            "args": [
+                6,
+                false
+            ],
+            "mode": "plain",
+            "expected": "Id sed voluptatum dolorem commodi deleniti."
+        },
+        {
+            "id": "lorem-sentences-array",
+            "ability": "lorem.sentences",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "sentences",
+            "args": [
+                3,
+                false
+            ],
+            "mode": "plain",
+            "expected": [
+                "Sed voluptatum dolorem commodi deleniti velit est vel.",
+                "Molestiae officiis ut et ratione libero.",
+                "Nisi veritatis quia ut est."
+            ]
+        },
+        {
+            "id": "lorem-sentences-text",
+            "ability": "lorem.sentences",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "sentences",
+            "args": [
+                3,
+                true
+            ],
+            "mode": "plain",
+            "expected": "Sed voluptatum dolorem commodi deleniti velit est vel. Molestiae officiis ut et ratione libero. Nisi veritatis quia ut est."
+        },
+        {
+            "id": "lorem-paragraph-variable",
+            "ability": "lorem.paragraph",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "paragraph",
+            "args": [
+                3,
+                true
+            ],
+            "mode": "plain",
+            "expected": "Voluptatum dolorem commodi deleniti velit. Vel necessitatibus molestiae officiis ut et ratione. Totam nisi veritatis quia ut est. Vitae ea qui animi consequatur dolore ut."
+        },
+        {
+            "id": "lorem-paragraph-fixed",
+            "ability": "lorem.paragraph",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "paragraph",
+            "args": [
+                3,
+                false
+            ],
+            "mode": "plain",
+            "expected": "Sed voluptatum dolorem commodi deleniti velit est vel. Molestiae officiis ut et ratione libero. Nisi veritatis quia ut est."
+        },
+        {
+            "id": "lorem-paragraphs-array",
+            "ability": "lorem.paragraphs",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "paragraphs",
+            "args": [
+                2,
+                false
+            ],
+            "mode": "plain",
+            "expected": [
+                "Voluptatum dolorem commodi deleniti velit. Vel necessitatibus molestiae officiis ut et ratione. Totam nisi veritatis quia ut est. Vitae ea qui animi consequatur dolore ut.",
+                "Ut est maxime et. Impedit sit aut illum. Facere quibusdam atque sed debitis nisi."
+            ]
+        },
+        {
+            "id": "lorem-paragraphs-text",
+            "ability": "lorem.paragraphs",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "paragraphs",
+            "args": [
+                2,
+                true
+            ],
+            "mode": "plain",
+            "expected": "Voluptatum dolorem commodi deleniti velit. Vel necessitatibus molestiae officiis ut et ratione. Totam nisi veritatis quia ut est. Vitae ea qui animi consequatur dolore ut.\n\nUt est maxime et. Impedit sit aut illum. Facere quibusdam atque sed debitis nisi."
+        },
+        {
+            "id": "lorem-text-short",
+            "ability": "lorem.text",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "text",
+            "args": [
+                20
+            ],
+            "mode": "plain",
+            "expected": "Id sed voluptatum."
+        },
+        {
+            "id": "lorem-text-medium",
+            "ability": "lorem.text",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "text",
+            "args": [
+                80
+            ],
+            "mode": "plain",
+            "expected": "Sed voluptatum dolorem commodi deleniti velit est vel."
+        },
+        {
+            "id": "lorem-text-long",
+            "ability": "lorem.text",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "text",
+            "args": [
+                200
+            ],
+            "mode": "plain",
+            "expected": "Voluptatum dolorem commodi deleniti velit. Vel necessitatibus molestiae officiis ut et ratione. Totam nisi veritatis quia ut est. Vitae ea qui animi consequatur dolore ut."
+        },
+        {
+            "id": "color-hex",
+            "ability": "color.hex",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "hexColor",
+            "args": [],
+            "mode": "plain",
+            "expected": "#e1dcc6"
+        },
+        {
+            "id": "color-safe-hex",
+            "ability": "color.safe_hex",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "safeHexColor",
+            "args": [],
+            "mode": "plain",
+            "expected": "#006666"
+        },
+        {
+            "id": "color-rgb-array",
+            "ability": "color.rgb",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "rgbColorAsArray",
+            "args": [],
+            "mode": "plain",
+            "expected": [
+                225,
+                220,
+                198
+            ]
+        },
+        {
+            "id": "color-rgb",
+            "ability": "color.rgb",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "rgbColor",
+            "args": [],
+            "mode": "plain",
+            "expected": "225,220,198"
+        },
+        {
+            "id": "color-rgb-css",
+            "ability": "color.rgb",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "rgbCssColor",
+            "args": [],
+            "mode": "plain",
+            "expected": "rgb(225,220,198)"
+        },
+        {
+            "id": "color-rgba-css",
+            "ability": "color.rgba",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "rgbaCssColor",
+            "args": [],
+            "mode": "plain",
+            "expected": "rgba(225,220,198,0.8)"
+        },
+        {
+            "id": "color-safe-name",
+            "ability": "color.names",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "safeColorName",
+            "args": [],
+            "mode": "plain",
+            "expected": "fuchsia"
+        },
+        {
+            "id": "color-name",
+            "ability": "color.names",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "colorName",
+            "args": [],
+            "mode": "plain",
+            "expected": "SlateGray"
+        },
+        {
+            "id": "color-hsl",
+            "ability": "color.hsl",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "hslColor",
+            "args": [],
+            "mode": "plain",
+            "expected": "243,32,94"
+        },
+        {
+            "id": "color-hsl-array",
+            "ability": "color.hsl",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "hslColorAsArray",
+            "args": [],
+            "mode": "plain",
+            "expected": [
+                243,
+                32,
+                94
+            ]
+        },
+        {
+            "id": "datetime-unix-time",
+            "ability": "datetime.unix_time",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "unixTime",
+            "args": [
+                1700000000
+            ],
+            "mode": "plain",
+            "expected": 1608637542
+        },
+        {
+            "id": "datetime-iso8601",
+            "ability": "datetime.iso8601",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "iso8601",
+            "args": [
+                1700000000
+            ],
+            "mode": "plain",
+            "expected": "2020-12-22T11:45:42+0000"
+        },
+        {
+            "id": "datetime-date",
+            "ability": "datetime.date",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "date",
+            "args": [
+                "Y-m-d",
+                1700000000
+            ],
+            "mode": "plain",
+            "expected": "2020-12-22"
+        },
+        {
+            "id": "datetime-time",
+            "ability": "datetime.time",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "time",
+            "args": [
+                "H:i:s",
+                1700000000
+            ],
+            "mode": "plain",
+            "expected": "11:45:42"
+        },
+        {
+            "id": "datetime-am-pm",
+            "ability": "datetime.parts",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "amPm",
+            "args": [
+                1700000000
+            ],
+            "mode": "plain",
+            "expected": "am"
+        },
+        {
+            "id": "datetime-day-of-month",
+            "ability": "datetime.parts",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "dayOfMonth",
+            "args": [
+                1700000000
+            ],
+            "mode": "plain",
+            "expected": "22"
+        },
+        {
+            "id": "datetime-day-of-week",
+            "ability": "datetime.parts",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "dayOfWeek",
+            "args": [
+                1700000000
+            ],
+            "mode": "plain",
+            "expected": "Tuesday"
+        },
+        {
+            "id": "datetime-month",
+            "ability": "datetime.parts",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "month",
+            "args": [
+                1700000000
+            ],
+            "mode": "plain",
+            "expected": "12"
+        },
+        {
+            "id": "datetime-month-name",
+            "ability": "datetime.parts",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "monthName",
+            "args": [
+                1700000000
+            ],
+            "mode": "plain",
+            "expected": "December"
+        },
+        {
+            "id": "datetime-year",
+            "ability": "datetime.parts",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "year",
+            "args": [
+                1700000000
+            ],
+            "mode": "plain",
+            "expected": "2020"
+        },
+        {
+            "id": "datetime-century",
+            "ability": "datetime.century",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "century",
+            "args": [],
+            "mode": "plain",
+            "expected": "XVI"
+        },
+        {
+            "id": "file-mime-type",
+            "ability": "file.mime_type",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "mimeType",
+            "args": [],
+            "mode": "plain",
+            "expected": "application/vnd.smaf"
+        },
+        {
+            "id": "file-extension",
+            "ability": "file.extension",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "fileExtension",
+            "args": [],
+            "mode": "plain",
+            "expected": "mmf"
+        },
+        {
+            "id": "uuid-v3",
+            "ability": "uuid.uuid",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "uuid",
+            "args": [],
+            "mode": "plain",
+            "expected": "de7040fd-87c4-33ad-9f61-b9e835c91bb8"
+        },
+        {
+            "id": "uuid-v3-seed-99",
+            "ability": "uuid.uuid",
+            "locale": "en_US",
+            "seed": 99,
+            "method": "uuid",
+            "args": [],
+            "mode": "plain",
+            "expected": "39a0db73-a539-3bc9-826c-29ec3d04ee2c"
+        },
+        {
+            "id": "barcode-ean13",
+            "ability": "barcode.ean13",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "ean13",
+            "args": [],
+            "mode": "plain",
+            "expected": "6086375420678"
+        },
+        {
+            "id": "barcode-ean8",
+            "ability": "barcode.ean8",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "ean8",
+            "args": [],
+            "mode": "plain",
+            "expected": "86375429"
+        },
+        {
+            "id": "barcode-isbn10",
+            "ability": "barcode.isbn10",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "isbn10",
+            "args": [],
+            "mode": "plain",
+            "expected": "6086375429"
+        },
+        {
+            "id": "barcode-isbn13",
+            "ability": "barcode.isbn13",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "isbn13",
+            "args": [],
+            "mode": "plain",
+            "expected": "9784211260675"
+        },
+        {
+            "id": "misc-boolean-50",
+            "ability": "misc.boolean",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "boolean",
+            "args": [
+                50
+            ],
+            "mode": "plain",
+            "expected": true
+        },
+        {
+            "id": "misc-boolean-0",
+            "ability": "misc.boolean",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "boolean",
+            "args": [
+                0
+            ],
+            "mode": "plain",
+            "expected": false
+        },
+        {
+            "id": "misc-boolean-100",
+            "ability": "misc.boolean",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "boolean",
+            "args": [
+                100
+            ],
+            "mode": "plain",
+            "expected": true
+        },
+        {
+            "id": "misc-md5",
+            "ability": "misc.hashes",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "md5",
+            "args": [],
+            "mode": "plain",
+            "expected": "794890f10beb978abd27ba548c7e9385"
+        },
+        {
+            "id": "misc-sha1",
+            "ability": "misc.hashes",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "sha1",
+            "args": [],
+            "mode": "plain",
+            "expected": "9a9c564ce4099f4d38ff0a5ad03acfe6550d234e"
+        },
+        {
+            "id": "misc-sha256",
+            "ability": "misc.hashes",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "sha256",
+            "args": [],
+            "mode": "plain",
+            "expected": "904b651bdea6d0c72196f3c8a239caa848da9747e56f5a8d2559e35244ed80af"
+        },
+        {
+            "id": "misc-locale",
+            "ability": "misc.codes",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "locale",
+            "args": [],
+            "mode": "plain",
+            "expected": "ii_CN"
+        },
+        {
+            "id": "misc-country-code",
+            "ability": "misc.codes",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "countryCode",
+            "args": [],
+            "mode": "plain",
+            "expected": "MR"
+        },
+        {
+            "id": "misc-country-iso-alpha3",
+            "ability": "misc.codes",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "countryISOAlpha3",
+            "args": [],
+            "mode": "plain",
+            "expected": "PRY"
+        },
+        {
+            "id": "misc-language-code",
+            "ability": "misc.codes",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "languageCode",
+            "args": [],
+            "mode": "plain",
+            "expected": "hy"
+        },
+        {
+            "id": "misc-currency-code",
+            "ability": "misc.codes",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "currencyCode",
+            "args": [],
+            "mode": "plain",
+            "expected": "GMD"
+        },
+        {
+            "id": "misc-emoji",
+            "ability": "misc.emoji",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "emoji",
+            "args": [],
+            "mode": "plain",
+            "expected": "😖"
+        },
+        {
+            "id": "medical-blood-type",
+            "ability": "medical.blood",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "bloodType",
+            "args": [],
+            "mode": "plain",
+            "expected": "B"
+        },
+        {
+            "id": "medical-blood-rh",
+            "ability": "medical.blood",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "bloodRh",
+            "args": [],
+            "mode": "plain",
+            "expected": "+"
+        },
+        {
+            "id": "medical-blood-group",
+            "ability": "medical.blood",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "bloodGroup",
+            "args": [],
+            "mode": "plain",
+            "expected": "B-"
+        },
+        {
+            "id": "internet-safe-email-domain",
+            "ability": "internet.domains",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "safeEmailDomain",
+            "args": [],
+            "mode": "plain",
+            "expected": "example.com"
+        },
+        {
+            "id": "internet-free-email-domain",
+            "ability": "internet.domains",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "freeEmailDomain",
+            "args": [],
+            "mode": "plain",
+            "expected": "gmail.com"
+        },
+        {
+            "id": "internet-tld",
+            "ability": "internet.domains",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "tld",
+            "args": [],
+            "mode": "plain",
+            "expected": "com"
+        },
+        {
+            "id": "internet-domain-word",
+            "ability": "internet.domains",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "domainWord",
+            "args": [],
+            "mode": "plain",
+            "expected": "bashirian"
+        },
+        {
+            "id": "internet-domain-name",
+            "ability": "internet.domains",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "domainName",
+            "args": [],
+            "mode": "plain",
+            "expected": "bashirian.info"
+        },
+        {
+            "id": "internet-slug-variable",
+            "ability": "internet.slug",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "slug",
+            "args": [
+                6,
+                true
+            ],
+            "mode": "plain",
+            "expected": "sed-voluptatum-dolorem-commodi-deleniti-velit-est-vel"
+        },
+        {
+            "id": "internet-slug-fixed",
+            "ability": "internet.slug",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "slug",
+            "args": [
+                4,
+                false
+            ],
+            "mode": "plain",
+            "expected": "id-sed-voluptatum-dolorem"
+        },
+        {
+            "id": "internet-url",
+            "ability": "internet.url",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "url",
+            "args": [],
+            "mode": "plain",
+            "expected": "http://www.orn.biz/commodi-deleniti-velit-est-vel-necessitatibus-molestiae-officiis-ut"
+        },
+        {
+            "id": "payment-credit-card-type",
+            "ability": "payment.credit_card_type",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "creditCardType",
+            "args": [],
+            "mode": "plain",
+            "expected": "MasterCard"
+        },
+        {
+            "id": "ua-mac-processor",
+            "ability": "user_agent.tokens",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "macProcessor",
+            "args": [],
+            "mode": "plain",
+            "expected": "U; Intel"
+        },
+        {
+            "id": "ua-linux-processor",
+            "ability": "user_agent.tokens",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "linuxProcessor",
+            "args": [],
+            "mode": "plain",
+            "expected": "i686"
+        },
+        {
+            "id": "ua-windows-platform",
+            "ability": "user_agent.tokens",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "windowsPlatformToken",
+            "args": [],
+            "mode": "plain",
+            "expected": "Windows NT 5.0"
+        },
+        {
+            "id": "ua-mac-platform",
+            "ability": "user_agent.tokens",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "macPlatformToken",
+            "args": [],
+            "mode": "plain",
+            "expected": "Macintosh; U; Intel Mac OS X 10_8_6"
+        },
+        {
+            "id": "ua-ios-mobile",
+            "ability": "user_agent.tokens",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "iosMobileToken",
+            "args": [],
+            "mode": "plain",
+            "expected": "iPhone; CPU iPhone OS 13_2 like Mac OS X"
+        },
+        {
+            "id": "ua-linux-platform",
+            "ability": "user_agent.tokens",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "linuxPlatformToken",
+            "args": [],
+            "mode": "plain",
+            "expected": "X11; Linux i686"
+        },
+        {
+            "id": "ua-chrome",
+            "ability": "user_agent.browsers",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "chrome",
+            "args": [],
+            "mode": "plain",
+            "expected": "Mozilla/5.0 (X11; Linux i686) AppleWebKit/5312 (KHTML, like Gecko) Chrome/40.0.826.0 Mobile Safari/5312"
+        },
+        {
+            "id": "ua-msedge",
+            "ability": "user_agent.browsers",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "msedge",
+            "args": [],
+            "mode": "plain",
+            "expected": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_2 like Mac OS X) AppleWebKit/532.2 (KHTML, like Gecko) Version/15.0 EdgiOS/83.01091.11 Mobile/15E148 Safari/532.2"
+        },
+        {
+            "id": "ua-safari",
+            "ability": "user_agent.browsers",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "safari",
+            "args": [],
+            "mode": "plain",
+            "expected": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_7_3 rv:5.0; sl-SI) AppleWebKit/533.18.5 (KHTML, like Gecko) Version/4.1 Safari/533.18.5"
+        },
+        {
+            "id": "ua-opera",
+            "ability": "user_agent.browsers",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "opera",
+            "args": [],
+            "mode": "plain",
+            "expected": "Opera/8.14 (X11; Linux i686; nl-NL) Presto/2.9.270 Version/10.00"
+        },
+        {
+            "id": "ua-ie",
+            "ability": "user_agent.browsers",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "internetExplorer",
+            "args": [],
+            "mode": "plain",
+            "expected": "Mozilla/5.0 (compatible; MSIE 6.0; Windows CE; Trident/4.0)"
+        },
+        {
+            "id": "html-lorem-default",
+            "ability": "html_lorem.random_html",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "randomHtml",
+            "args": [
+                2,
+                2
+            ],
+            "mode": "plain",
+            "expected": "<html><head><title>Voluptatum dolorem commodi.</title></head><body><form action=\"example.org\" method=\"POST\"><label for=\"username\">deleniti</label><input type=\"text\" id=\"username\"><label for=\"password\">velit</label><input type=\"password\" id=\"password\"></form>Et ratione libero totam.<b>Ut est libero vitae ea qui animi consequatur dolore.</b></body></html>\n"
+        },
+        {
+            "id": "html-lorem-depth3",
+            "ability": "html_lorem.random_html",
+            "locale": "en_US",
+            "seed": 99,
+            "method": "randomHtml",
+            "args": [
+                3,
+                3
+            ],
+            "mode": "plain",
+            "expected": "<html><head><title>Labore voluptas.</title></head><body><form action=\"example.org\" method=\"POST\"><label for=\"username\">laudantium</label><input type=\"text\" id=\"username\"><label for=\"password\">ut</label><input type=\"password\" id=\"password\"></form><div class=\"consectetur\">Qui ipsam numquam aut id alias facilis facilis quasi.</div><div class=\"cupiditate\"></div></body></html>\n"
+        },
+        {
+            "id": "image-url-default",
+            "ability": "image.image_url",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "imageUrl",
+            "args": [],
+            "mode": "plain",
+            "expected": "https://via.placeholder.com/640x480.png/00bb33?text=id"
+        },
+        {
+            "id": "image-url-custom",
+            "ability": "image.image_url",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "imageUrl",
+            "args": [
+                800,
+                600,
+                "cats",
+                false,
+                "hello world",
+                true,
+                "jpg"
+            ],
+            "mode": "plain",
+            "expected": "https://via.placeholder.com/800x600.jpg/CCCCCC?text=cats+hello+world"
+        },
+        {
+            "id": "image-url-jpeg-rand",
+            "ability": "image.image_url",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "imageUrl",
+            "args": [
+                320,
+                240,
+                null,
+                true,
+                "sample",
+                false,
+                "jpeg"
+            ],
+            "mode": "plain",
+            "expected": "https://via.placeholder.com/320x240.jpeg/00bb33?text=sample+id"
+        },
+        {
+            "id": "datetime-object",
+            "ability": "datetime.date_time",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "dateTime",
+            "args": [
+                1700000000,
+                "UTC"
+            ],
+            "mode": "plain",
+            "expected": {
+                "timestamp": 1608637542,
+                "iso8601": "2020-12-22T11:45:42+0000"
+            }
+        },
+        {
+            "id": "datetime-ad",
+            "ability": "datetime.date_time_ad",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "dateTimeAD",
+            "args": [
+                1700000000,
+                "UTC"
+            ],
+            "mode": "plain",
+            "expected": {
+                "timestamp": -49165815079,
+                "iso8601": "0411-12-31T05:08:41+0000"
+            }
+        },
+        {
+            "id": "datetime-between",
+            "ability": "datetime.date_time_between",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "dateTimeBetween",
+            "args": [
+                "2020-01-01 00:00:00 UTC",
+                "2023-01-01 00:00:00 UTC",
+                "UTC"
+            ],
+            "mode": "plain",
+            "expected": {
+                "timestamp": 1671363926,
+                "iso8601": "2022-12-18T11:45:26+0000"
+            }
+        },
+        {
+            "id": "datetime-in-interval",
+            "ability": "datetime.date_time_in_interval",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "dateTimeInInterval",
+            "args": [
+                "2022-06-01 00:00:00 UTC",
+                "+10 days",
+                "UTC"
+            ],
+            "mode": "plain",
+            "expected": {
+                "timestamp": 1654773281,
+                "iso8601": "2022-06-09T11:14:41+0000"
+            }
+        },
+        {
+            "id": "biased-sqrt",
+            "ability": "biased.biased_number_between",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "biasedNumberBetween",
+            "args": [
+                0,
+                100,
+                "sqrt"
+            ],
+            "mode": "plain",
+            "expected": 96
+        },
+        {
+            "id": "biased-linear-low",
+            "ability": "biased.biased_number_between",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "biasedNumberBetween",
+            "args": [
+                0,
+                100,
+                "linearLow"
+            ],
+            "mode": "plain",
+            "expected": 15
+        },
+        {
+            "id": "biased-linear-high",
+            "ability": "biased.biased_number_between",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "biasedNumberBetween",
+            "args": [
+                0,
+                100,
+                "linearHigh"
+            ],
+            "mode": "plain",
+            "expected": 96
+        },
+        {
+            "id": "biased-unbiased",
+            "ability": "biased.biased_number_between",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "biasedNumberBetween",
+            "args": [
+                0,
+                100,
+                "unbiased"
+            ],
+            "mode": "plain",
+            "expected": 37
+        },
+        {
+            "id": "datetime-timezone-nl",
+            "ability": "datetime.timezone",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "timezone",
+            "args": [
+                "NL"
+            ],
+            "mode": "plain",
+            "expected": "Europe/Amsterdam"
+        },
+        {
+            "id": "datetime-timezone-be",
+            "ability": "datetime.timezone",
+            "locale": "en_US",
+            "seed": 42,
+            "method": "timezone",
+            "args": [
+                "BE"
+            ],
+            "mode": "plain",
+            "expected": "Europe/Brussels"
+        }
+    ]
+}

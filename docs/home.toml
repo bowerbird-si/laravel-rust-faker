@@ -1,0 +1,68 @@
+tagline = "Seeded, deterministic fake-data generator matching fakerphp/faker byte for byte."
+lead = "Port of fakerphp/faker v1.24.1 for Laravel for Rust 0.3. Reproduces PHP 8.3+ MT19937 sequences, all core providers, seven locales (en_US, en_GB, nl_NL, nl_BE, fr_BE, fr_FR, de_DE), and factory/seeder helpers with bounded retries and zero network access."
+install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-faker laravel-rust-faker"
+
+[[feature]]
+title = "Byte-for-byte PHP MT19937 parity"
+text = "Reproduces PHP 8.3+ mt_srand and mt_rand range scaling for 32-bit and 64-bit spans so seeded fixtures match PHP exactly."
+
+[[feature]]
+title = "All core providers"
+text = "Includes Base, Lorem, Person, Address, PhoneNumber, Company, Internet, DateTime, Payment, Color, File, Uuid, Barcode, Miscellaneous, Medical, Text, UserAgent, Biased, HtmlLorem, and offline Image URLs."
+
+[[feature]]
+title = "Seven European and English locales"
+text = "Ships en_US, en_GB, nl_NL, nl_BE, fr_BE, fr_FR, and de_DE with locale-specific postcodes, names, Markov corpora, VAT, BSN, RRN, NIR, NINO, SSN, SIREN, and SIRET formatters."
+
+[[feature]]
+title = "Modifiers with bounded retries"
+text = "Provides seed(), unique(), optional(), and valid() with explicit retry caps returning FakerError::Overflow instead of infinite loops."
+
+[[feature]]
+title = "Laravel 0.3 factories and seeders"
+text = "Registers FakerConfig and a thread-safe FakerHub singleton via FakerServiceProvider alongside fake(), fake_for(), and FactoryFaker batch helpers."
+
+[[feature]]
+title = "Offline and synthetic-data safe"
+text = "Performs no network calls, bounds regexify/bothify/asciify inputs, forbids unsafe code, and verifies personal-identifier fixtures by SHA-256 and checksums."
+
+[[example]]
+title = "Seeded generator"
+lang = "rust"
+code = """
+use laravel_rust_faker::{Locale, fake_for};
+
+let mut faker = fake_for(Locale::EnUs, 42);
+let name = faker.name(None);
+let city = faker.city();
+let sentence = faker.sentence(6, true);
+assert!(!name.is_empty() && !city.is_empty() && !sentence.is_empty());
+"""
+
+[[example]]
+title = "Unique and optional modifiers"
+lang = "rust"
+code = """
+use laravel_rust_faker::{Locale, Result, fake_for};
+
+fn draw() -> Result<()> {
+    let mut faker = fake_for(Locale::NlNl, 42);
+    let digit = faker.unique().random_digit()?;
+    let maybe = faker.optional(0.5).random_digit();
+    assert!((0..=9).contains(&digit));
+    let _ = maybe;
+    Ok(())
+}
+"""
+
+[[example]]
+title = "Deterministic seeder batches"
+lang = "rust"
+code = """
+use laravel_rust_faker::{FactoryFaker, Locale, Result};
+
+fn seed_names() -> Result<Vec<(String, String)>> {
+    let mut factory = FactoryFaker::for_seeder(Locale::FrFr, "customers_seeder");
+    factory.make_many(3, |_i, f| Ok((f.name(None), f.city())))
+}
+"""
