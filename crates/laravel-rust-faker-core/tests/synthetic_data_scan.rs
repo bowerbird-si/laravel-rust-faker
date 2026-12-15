@@ -14,9 +14,6 @@ use laravel_rust_faker_core::calculators::{
 };
 use regex::Regex;
 
-/// Documented well-known public test IBAN (ABN AMRO) permitted in docs/README only.
-const ALLOWED_DOC_TEST_IBAN: &str = "NL91ABNA0417164300";
-
 struct Finding {
     path: PathBuf,
     line: usize,
@@ -24,7 +21,7 @@ struct Finding {
     kind: &'static str,
 }
 
-fn scan_content(path: &Path, content: &str, allow_doc_test_iban: bool) -> Vec<Finding> {
+fn scan_content(path: &Path, content: &str) -> Vec<Finding> {
     let re_iban = Regex::new(r"\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b").unwrap();
     let re_card = Regex::new(r"\b(?:4\d{12}(?:\d{3})?|5[1-5]\d{14}|2(?:22[1-9]|2[3-9]\d|[3-6]\d{2}|7[01]\d|720)\d{12}|3[47]\d{13}|6011\d{12}|35(?:28|89)\d{12}|\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{3,4})\b").unwrap();
     let re_phone_e164 = Regex::new(r"(?:^|[^0-9A-Za-z_+])\+[1-9]\d{7,14}\b").unwrap();
@@ -49,9 +46,6 @@ fn scan_content(path: &Path, content: &str, allow_doc_test_iban: bool) -> Vec<Fi
 
         for m in re_iban.find_iter(line) {
             let candidate = m.as_str();
-            if allow_doc_test_iban && candidate == ALLOWED_DOC_TEST_IBAN {
-                continue;
-            }
             if iban::is_valid(candidate) {
                 findings.push(Finding {
                     path: path.to_path_buf(),
@@ -234,10 +228,7 @@ fn repo_contains_no_plaintext_personal_identifiers() {
             continue;
         };
         let rel = path.strip_prefix(&root).unwrap_or(&path);
-        let is_doc_or_scanner = rel.starts_with("docs")
-            || rel == Path::new("README.md")
-            || rel.ends_with("synthetic_data_scan.rs");
-        all_findings.extend(scan_content(rel, &content, is_doc_or_scanner));
+        all_findings.extend(scan_content(rel, &content));
     }
 
     if !all_findings.is_empty() {
@@ -269,7 +260,7 @@ fn scanner_catches_generated_identifiers_in_memory() {
     let synthetic_doc = format!(
         "a = \"{sample_iban}\"\nb = \"{sample_card}\"\nc = \"{sample_phone}\"\nd = \"{sample_ssn}\"\n"
     );
-    let hits = scan_content(Path::new("<memory>"), &synthetic_doc, false);
+    let hits = scan_content(Path::new("<memory>"), &synthetic_doc);
     let kinds: Vec<&str> = hits.iter().map(|h| h.kind).collect();
     assert!(kinds.contains(&"iban"), "scanner must flag IBAN");
     assert!(kinds.contains(&"credit_card"), "scanner must flag credit card");
