@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-faker-conformance",
+    "description": "The PHP oracle for laravel-rust-faker's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "fakerphp/faker": "v1.24.1"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
