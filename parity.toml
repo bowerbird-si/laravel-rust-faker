@@ -30,7 +30,7 @@ source = "self"
 
 [parity]
 level = "core"
-verified = 2026-12-30
+verified = 2026-12-29
 
 # ---------------------------------------------------------------------------
 # PRNG and Generator modifiers
