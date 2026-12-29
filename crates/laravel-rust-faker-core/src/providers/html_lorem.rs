@@ -82,6 +82,13 @@ impl Generator {
         };
 
         for _ in 0..siblings {
+            if out.len() >= 4_194_304 {
+                return Err(FakerError::InputLimitExceeded {
+                    limit: 4_194_304,
+                    actual: out.len(),
+                    context: "HTML subtree",
+                });
+            }
             if depth == 1 {
                 self.append_random_leaf(out);
             } else {

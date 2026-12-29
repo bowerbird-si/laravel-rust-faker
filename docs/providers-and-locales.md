@@ -16,7 +16,7 @@ Reference for the deterministic PRNG, Generator modifiers, core providers, and s
 
 ## Core providers
 
-All 20 upstream core providers plus `Core\Version::semver` are available directly on `Generator`:
+These providers and `Core\Version::semver` are available directly on `Generator`:
 
 - **Base:** `random_digit`, `random_digit_not_null`, `random_digit_not_zero`, `random_digit_not`, `random_number`, `random_float`, `number_between`, `passthrough`, `random_letter`, `random_ascii`, `random_element`, `random_elements`, `random_key`, `shuffle_slice`, `shuffle_string`, `numerify`, `lexify`, `bothify`, `asciify`, `regexify`, `to_lower`, `to_upper`.
 - **Lorem:** `word`, `words`, `words_text`, `sentence`, `sentences`, `sentences_text`, `paragraph`, `paragraphs`, `paragraphs_text`, `text`.
@@ -38,7 +38,7 @@ All 20 upstream core providers plus `Core\Version::semver` are available directl
 | --- | --- | --- |
 | `en_US` | `Locale::EnUs` | US names, addresses, states, `ssn`, `ein`, `bank_routing_number`, `catch_phrase`, `bs`, `real_text` |
 | `en_GB` | `Locale::EnGb` | UK postcodes, counties, `nino`, `gb_vat` (standard/branch/gov/health), `mobile_number` |
-| `nl_NL` | `Locale::NlNl` | Weighted Dutch surnames, Dutch postcodes/cities, `id_number` (BSN 11-test), `nl_vat`, Dutch color names, `real_text` |
+| `nl_NL` | `Locale::NlNl` | Weighted Dutch surnames, Dutch postcodes/cities, `id_number` (BSN 11-test), `nl_vat`, Dutch color names, `real_text` with the Belgian Dutch corpus |
 | `nl_BE` | `Locale::NlBe` | Flemish names/cities/postcodes, `rrn` (mod-97 National Register Number), `payment_vat` (mod-97), `real_text` |
 | `fr_BE` | `Locale::FrBe` | Belgian French names, provinces, cities, French color names, Belgian `payment_vat` |
 | `fr_FR` | `Locale::FrFr` | Regions, departments (`2A`/`2B`), `nir`, `siren`, `siret`, `payment_vat`, `mobile_number`, `service_number`, `real_text` |

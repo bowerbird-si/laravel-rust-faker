@@ -22,21 +22,33 @@ struct Finding {
 }
 
 fn scan_content(path: &Path, content: &str) -> Vec<Finding> {
-    let re_iban = Regex::new(r"\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b").unwrap();
-    let re_card = Regex::new(r"\b(?:4\d{12}(?:\d{3})?|5[1-5]\d{14}|2(?:22[1-9]|2[3-9]\d|[3-6]\d{2}|7[01]\d|720)\d{12}|3[47]\d{13}|6011\d{12}|35(?:28|89)\d{12}|\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{3,4})\b").unwrap();
-    let re_phone_e164 = Regex::new(r"(?:^|[^0-9A-Za-z_+])\+[1-9]\d{7,14}\b").unwrap();
-    let re_phone_nanpa = Regex::new(r"\b(?:\(\d{3}\)\s*\d{3}-\d{4}|\d{3}-\d{3}-\d{4})\b").unwrap();
-    let re_ssn = Regex::new(r"\b\d{3}-\d{2}-\d{4}\b").unwrap();
-    let re_nino = Regex::new(r"\b[A-CEGHJ-PR-TW-Z]{2}\d{6}[A-D]\b").unwrap();
-    let re_fr_nir =
-        Regex::new(r"\b[12]\s?\d{2}\s?(?:0[1-9]|1[0-2])\s?(?:\d{2}|2[AB])\s?\d{3}\s?\d{3}\s?\d{2}\b")
-            .unwrap();
-    let re_vat = Regex::new(
-        r"\b(?:NL\d{9}B\d{2}|BE\s?0\d{9}|FR\s?\d{2}\s?\d{3}\s?\d{3}\s?\d{3}|GB\d{3}\s\d{4}\s\d{2})\b",
-    )
-    .unwrap();
-    let re_digits_9 = Regex::new(r"\b\d{9}\b").unwrap();
-    let re_digits_11 = Regex::new(r"\b\d{11}\b").unwrap();
+    static RE_IBAN: std::sync::LazyLock<Regex> =
+        std::sync::LazyLock::new(|| Regex::new(r"\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b").unwrap());
+    static RE_CARD: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
+        Regex::new(r"\b(?:4\d{12}(?:\d{3})?|5[1-5]\d{14}|2(?:22[1-9]|2[3-9]\d|[3-6]\d{2}|7[01]\d|720)\d{12}|3[47]\d{13}|6011\d{12}|35(?:28|89)\d{12}|\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{3,4})\b").unwrap()
+    });
+    static RE_PHONE_E164: std::sync::LazyLock<Regex> =
+        std::sync::LazyLock::new(|| Regex::new(r"(?:^|[^0-9A-Za-z_+])\+[1-9]\d{7,14}\b").unwrap());
+    static RE_PHONE_NANPA: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
+        Regex::new(r"\b(?:\(\d{3}\)\s*\d{3}-\d{4}|\d{3}-\d{3}-\d{4})\b").unwrap()
+    });
+    static RE_SSN: std::sync::LazyLock<Regex> =
+        std::sync::LazyLock::new(|| Regex::new(r"\b\d{3}-\d{2}-\d{4}\b").unwrap());
+    static RE_NINO: std::sync::LazyLock<Regex> =
+        std::sync::LazyLock::new(|| Regex::new(r"\b[A-CEGHJ-PR-TW-Z]{2}\d{6}[A-D]\b").unwrap());
+    static RE_FR_NIR: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
+        Regex::new(r"\b[12]\s?\d{2}\s?(?:0[1-9]|1[0-2])\s?(?:\d{2}|2[AB])\s?\d{3}\s?\d{3}\s?\d{2}\b").unwrap()
+    });
+    static RE_VAT: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
+        Regex::new(
+            r"\b(?:NL\d{9}B\d{2}|BE\s?0\d{9}|FR\s?\d{2}\s?\d{3}\s?\d{3}\s?\d{3}|GB(?:GD|HA)\d{3}|GB\d{3}\s\d{4}\s\d{1,2})\b",
+        )
+        .unwrap()
+    });
+    static RE_DIGITS_9: std::sync::LazyLock<Regex> =
+        std::sync::LazyLock::new(|| Regex::new(r"\b\d{9}\b").unwrap());
+    static RE_DIGITS_11: std::sync::LazyLock<Regex> =
+        std::sync::LazyLock::new(|| Regex::new(r"\b\d{11}\b").unwrap());
 
     let mut findings = Vec::new();
     let is_fixture = path.to_string_lossy().contains("conformance/fixtures/");
@@ -44,7 +56,7 @@ fn scan_content(path: &Path, content: &str) -> Vec<Finding> {
     for (line_idx, line) in content.lines().enumerate() {
         let line_no = line_idx + 1;
 
-        for m in re_iban.find_iter(line) {
+        for m in RE_IBAN.find_iter(line) {
             let candidate = m.as_str();
             if iban::is_valid(candidate) {
                 findings.push(Finding {
@@ -56,7 +68,7 @@ fn scan_content(path: &Path, content: &str) -> Vec<Finding> {
             }
         }
 
-        for m in re_card.find_iter(line) {
+        for m in RE_CARD.find_iter(line) {
             let digits: String = m.as_str().chars().filter(char::is_ascii_digit).collect();
             if (13..=19).contains(&digits.len()) && luhn::is_valid(&digits) {
                 // Distinguish EAN-13 / ISBN-13 barcodes explicitly inside barcode fixture lines
@@ -75,7 +87,7 @@ fn scan_content(path: &Path, content: &str) -> Vec<Finding> {
             }
         }
 
-        for m in re_phone_e164.find_iter(line) {
+        for m in RE_PHONE_E164.find_iter(line) {
             findings.push(Finding {
                 path: path.to_path_buf(),
                 line: line_no,
@@ -84,7 +96,7 @@ fn scan_content(path: &Path, content: &str) -> Vec<Finding> {
             });
         }
 
-        for m in re_phone_nanpa.find_iter(line) {
+        for m in RE_PHONE_NANPA.find_iter(line) {
             findings.push(Finding {
                 path: path.to_path_buf(),
                 line: line_no,
@@ -93,7 +105,7 @@ fn scan_content(path: &Path, content: &str) -> Vec<Finding> {
             });
         }
 
-        for m in re_ssn.find_iter(line) {
+        for m in RE_SSN.find_iter(line) {
             findings.push(Finding {
                 path: path.to_path_buf(),
                 line: line_no,
@@ -102,7 +114,7 @@ fn scan_content(path: &Path, content: &str) -> Vec<Finding> {
             });
         }
 
-        for m in re_nino.find_iter(line) {
+        for m in RE_NINO.find_iter(line) {
             findings.push(Finding {
                 path: path.to_path_buf(),
                 line: line_no,
@@ -111,7 +123,7 @@ fn scan_content(path: &Path, content: &str) -> Vec<Finding> {
             });
         }
 
-        for m in re_fr_nir.find_iter(line) {
+        for m in RE_FR_NIR.find_iter(line) {
             if is_valid_fr_nir(m.as_str()) {
                 findings.push(Finding {
                     path: path.to_path_buf(),
@@ -122,7 +134,7 @@ fn scan_content(path: &Path, content: &str) -> Vec<Finding> {
             }
         }
 
-        for m in re_vat.find_iter(line) {
+        for m in RE_VAT.find_iter(line) {
             let s = m.as_str();
             if !s.starts_with("GB") || is_valid_gb_vat(s) {
                 findings.push(Finding {
@@ -140,7 +152,7 @@ fn scan_content(path: &Path, content: &str) -> Vec<Finding> {
             .and_then(|n| n.to_str())
             .is_some_and(|n| n == "rng.json" || n == "base.json");
         if !is_rng_fixture && !line.contains("timestamp") && !line.contains("fixed_now") {
-            for m in re_digits_9.find_iter(line) {
+            for m in RE_DIGITS_9.find_iter(line) {
                 let s = m.as_str();
                 // Skip well-known non-BSN markers (e.g. git/issue numeric ids or coordinates)
                 if is_valid_bsn(s)
@@ -156,7 +168,7 @@ fn scan_content(path: &Path, content: &str) -> Vec<Finding> {
                     });
                 }
             }
-            for m in re_digits_11.find_iter(line) {
+            for m in RE_DIGITS_11.find_iter(line) {
                 let s = m.as_str();
                 if is_valid_be_rrn(s) {
                     // Check plausible YYMMDD prefix
@@ -204,7 +216,8 @@ fn collect_files(dir: &Path, out: &mut Vec<PathBuf>) {
 fn repo_contains_no_plaintext_personal_identifiers() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
     let targets = [
-        root.join("conformance/fixtures"),
+        root.join("conformance"),
+        root.join("design"),
         root.join("docs"),
         root.join("README.md"),
         root.join("crates/laravel-rust-faker-core/tests"),
@@ -224,9 +237,7 @@ fn repo_contains_no_plaintext_personal_identifiers() {
 
     let mut all_findings = Vec::new();
     for path in files {
-        let Ok(content) = std::fs::read_to_string(&path) else {
-            continue;
-        };
+        let content = std::fs::read_to_string(&path).unwrap();
         let rel = path.strip_prefix(&root).unwrap_or(&path);
         all_findings.extend(scan_content(rel, &content));
     }

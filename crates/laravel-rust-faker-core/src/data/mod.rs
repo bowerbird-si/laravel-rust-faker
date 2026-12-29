@@ -7,6 +7,7 @@ use crate::error::FakerError;
 
 pub(crate) mod core_tables;
 pub(crate) mod locales;
+pub(crate) mod timezones;
 
 /// Supported Faker locales in this release.
 ///

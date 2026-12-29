@@ -63,3 +63,7 @@ fn run() -> Result<()> {
 - **Property access:** PHP allowed deprecated `$faker->name` property access. Rust exposes explicit methods (`faker.name(None)`) or string dispatch via `faker.format("name")?`.
 - **Mutating RNG state:** `Generator` methods take `&mut self`. When sharing a generator across threads in a web app, use `FakerHub` rather than cloning an unseeded generator.
 - **Clock-dependent methods:** PHP's `rrn()`, `firefox()`, and `creditCardExpirationDate()` read the system clock. Call `faker.set_fixed_now(Some(timestamp))` in tests that assert exact values.
+
+## Dutch text
+
+The `nl_NL` text provider uses the Belgian Dutch corpus for Markov text. Expect different text from PHP for that locale. Other providers still use their own locale data.

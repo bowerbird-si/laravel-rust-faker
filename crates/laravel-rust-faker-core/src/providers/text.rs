@@ -66,6 +66,7 @@ impl Generator {
         max_nb_chars: usize,
         index_size: usize,
     ) -> Result<String> {
+        super::lorem::check_text_length(max_nb_chars)?;
         if min_nb_chars < 1 {
             return Err(FakerError::invalid_argument("minNbChars must be at least 1"));
         }
@@ -88,7 +89,7 @@ impl Generator {
         let table = self
             .markov_cache
             .entry(index_size)
-            .or_insert_with(|| MarkovTable::build(base_text, index_size))
+            .or_insert_with(|| std::sync::Arc::new(MarkovTable::build(base_text, index_size)))
             .clone();
 
         for iteration in 1..=100 {

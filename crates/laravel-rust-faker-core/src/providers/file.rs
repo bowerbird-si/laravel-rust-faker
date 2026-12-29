@@ -52,7 +52,7 @@ impl Generator {
                 target_dir.display()
             )));
         }
-        if source_dir == target_dir {
+        if source_dir.canonicalize()? == target_dir.canonicalize()? {
             return Err(FakerError::invalid_argument(
                 "Source and target directories must differ.",
             ));
@@ -61,8 +61,7 @@ impl Generator {
         let mut files: Vec<String> = Vec::new();
         for entry in std::fs::read_dir(source_dir)? {
             let entry = entry?;
-            let path = entry.path();
-            if path.is_file()
+            if entry.file_type()?.is_file()
                 && let Some(name) = entry.file_name().to_str()
             {
                 files.push(name.to_owned());
@@ -87,7 +86,13 @@ impl Generator {
             format!("{}.{ext}", self.uuid())
         };
         let dest_path = target_dir.join(&dest_name);
-        std::fs::copy(&src_path, &dest_path)?;
+        let mut input = std::fs::File::open(src_path)?;
+        let mut output = std::fs::File::create_new(&dest_path)?;
+        if let Err(err) = std::io::copy(&mut input, &mut output) {
+            drop(output);
+            let _ = std::fs::remove_file(&dest_path);
+            return Err(err.into());
+        }
 
         if full_path {
             Ok(dest_path)

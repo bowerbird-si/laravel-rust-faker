@@ -17,7 +17,7 @@ Diagnose and resolve common errors from FakerError variants, locale resolution, 
 ## `FakerError::InputLimitExceeded` on `regexify()` or `random_html()`
 
 - **Symptom:** Pattern helpers or `random_html()` return `Err(FakerError::InputLimitExceeded { limit, actual, context })`.
-- **Cause:** The input pattern exceeded `MAX_PATTERN_LEN` (`4_096` bytes), a quantifier exceeded `MAX_REGEX_REPEAT` (`1_000`), expanded output exceeded `MAX_REGEX_OUTPUT_LEN` (`65_536` bytes), or HTML depth/width exceeded `MAX_HTML_DEPTH` / `MAX_HTML_WIDTH`.
+- **Cause:** The input pattern exceeded `MAX_PATTERN_LEN` (`4_096` bytes), a quantifier exceeded `MAX_REGEX_REPEAT` (`1_000`), expanded output exceeded `MAX_REGEX_OUTPUT_LEN` (`16_384` bytes), or HTML depth/width exceeded `MAX_HTML_DEPTH` / `MAX_HTML_WIDTH`.
 - **Fix:** Split large patterns or reduce quantifier upper bounds and HTML tree limits.
 
 ## `FakerError::NetworkDisabled` from `image()`

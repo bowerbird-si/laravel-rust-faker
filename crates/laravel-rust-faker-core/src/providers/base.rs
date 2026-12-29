@@ -11,7 +11,7 @@ pub const MAX_PATTERN_LEN: usize = 4_096;
 pub const MAX_REGEX_REPEAT: usize = 1_000;
 
 /// Maximum generated string length permitted by `regexify`.
-pub const MAX_REGEX_OUTPUT_LEN: usize = 65_536;
+pub const MAX_REGEX_OUTPUT_LEN: usize = 16_384;
 
 impl Generator {
     /// Returns a random digit between `0` and `9` (`Base::randomDigit`).
@@ -183,6 +183,13 @@ impl Generator {
             None => self.number_between(1, n as i64) as usize,
         };
 
+        if target > 1_000_000 {
+            return Err(FakerError::InputLimitExceeded {
+                limit: 1_000_000,
+                actual: target,
+                context: "random_elements",
+            });
+        }
         let mut selected_flags = vec![false; n];
         let mut out = Vec::with_capacity(target);
         let max_index = (n - 1) as i64;

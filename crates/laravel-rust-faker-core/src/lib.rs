@@ -1,7 +1,7 @@
 //! Framework-free deterministic fake-data generator ported from `fakerphp/faker` v1.24.1.
 //!
 //! `laravel-rust-faker-core` reproduces PHP 8.3+ `mt_srand`/`mt_rand` (`MT_RAND_MT19937`)
-//! and `fakerphp/faker` provider selection logic byte-for-byte.
+//! for seeded generation. See the README for differences from PHP.
 //!
 //! Community package, not affiliated with Laravel.
 

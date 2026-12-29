@@ -67,8 +67,8 @@ impl Generator {
             let x = (self.rng.mt_rand() as f64) / max_f;
             let y = (self.rng.mt_rand() as f64) / max_plus_one_f;
             if f(x) >= y {
-                let span = (max - min + 1) as f64;
-                return Ok((x * span + (min as f64)).floor() as i64);
+                let span = (i128::from(max) - i128::from(min) + 1) as f64;
+                return Ok(((x * span + (min as f64)).floor() as i64).clamp(min, max));
             }
         }
         Err(FakerError::Overflow {

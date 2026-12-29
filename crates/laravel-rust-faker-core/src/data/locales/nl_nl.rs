@@ -6540,5 +6540,5 @@ pub const LOCALE_NL_NL: LocaleData = LocaleData {
     us_catch_phrase_words: &[],
     us_bs_words: &[],
     us_ein_prefixes: &[],
-    base_text: include_str!("../../../data/text/nl_nl.txt"),
+    base_text: include_str!("../../../data/text/nl_be.txt"),
 };

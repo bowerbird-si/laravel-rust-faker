@@ -1,4 +1,4 @@
-//! Rust port of `fakerphp/faker` v1.24.1 with Laravel for Rust 0.3 factory and seeder integration.
+//! Rust port of `fakerphp/faker` v1.24.1 with Laravel for Rust 0.7 factory and seeder integration.
 //!
 //! Community package, not affiliated with Laravel.
 //!

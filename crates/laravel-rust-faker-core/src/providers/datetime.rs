@@ -335,25 +335,13 @@ impl Generator {
 
     /// Returns an IANA timezone identifier, optionally filtered by ISO 3166-1 alpha-2 country code (`DateTime::timezone`).
     pub fn timezone(&mut self, country_code: Option<&str>) -> Result<String> {
-        if let Some(cc) = country_code {
-            let upper = cc.to_ascii_uppercase();
-            let zones = country_timezones(&upper).ok_or_else(|| {
+        let zones = match country_code {
+            None | Some("") => crate::data::timezones::ALL,
+            Some(cc) => crate::data::timezones::for_country(&cc.to_ascii_uppercase()).ok_or_else(|| {
                 FakerError::invalid_argument(format!("unknown or unsupported country code `{cc}`"))
-            })?;
-            return Ok(self.random_element(zones).copied().unwrap_or("UTC").to_owned());
-        }
-        let mut all: Vec<String> = jiff::tz::db()
-            .available()
-            .map(|name| name.as_str().to_owned())
-            .collect();
-        all.sort();
-        if all.is_empty() {
-            return Ok("UTC".to_owned());
-        }
-        Ok(self
-            .random_element(&all)
-            .cloned()
-            .unwrap_or_else(|| "UTC".to_owned()))
+            })?,
+        };
+        Ok(self.random_element(zones).copied().unwrap_or("UTC").to_owned())
     }
 }
 
@@ -416,52 +404,4 @@ fn month_long(m: i8) -> &'static str {
 
 fn month_short(m: i8) -> &'static str {
     &month_long(m)[..3]
-}
-
-fn country_timezones(cc: &str) -> Option<&'static [&'static str]> {
-    match cc {
-        "NL" => Some(&["Europe/Amsterdam"]),
-        "BE" => Some(&["Europe/Brussels"]),
-        "FR" => Some(&["Europe/Paris"]),
-        "DE" => Some(&["Europe/Berlin", "Europe/Busingen"]),
-        "GB" => Some(&["Europe/London"]),
-        "US" => Some(&[
-            "America/Adak",
-            "America/Anchorage",
-            "America/Boise",
-            "America/Chicago",
-            "America/Denver",
-            "America/Detroit",
-            "America/Indiana/Indianapolis",
-            "America/Indiana/Knox",
-            "America/Indiana/Marengo",
-            "America/Indiana/Petersburg",
-            "America/Indiana/Tell_City",
-            "America/Indiana/Vevay",
-            "America/Indiana/Vincennes",
-            "America/Indiana/Winamac",
-            "America/Juneau",
-            "America/Kentucky/Louisville",
-            "America/Kentucky/Monticello",
-            "America/Los_Angeles",
-            "America/Menominee",
-            "America/Metlakatla",
-            "America/New_York",
-            "America/Nome",
-            "America/North_Dakota/Beulah",
-            "America/North_Dakota/Center",
-            "America/North_Dakota/New_Salem",
-            "America/Phoenix",
-            "America/Sitka",
-            "America/Yakutat",
-            "Pacific/Honolulu",
-        ]),
-        "CH" => Some(&["Europe/Zurich"]),
-        "AT" => Some(&["Europe/Vienna"]),
-        "LU" => Some(&["Europe/Luxembourg"]),
-        "ES" => Some(&["Africa/Ceuta", "Atlantic/Canary", "Europe/Madrid"]),
-        "IT" => Some(&["Europe/Rome"]),
-        "JP" => Some(&["Asia/Tokyo"]),
-        _ => None,
-    }
 }

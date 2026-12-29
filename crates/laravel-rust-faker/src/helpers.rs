@@ -94,6 +94,13 @@ impl FactoryFaker {
     where
         F: FnMut(usize, &mut Generator) -> Result<T>,
     {
+        if count > 1_000_000 {
+            return Err(laravel_rust_faker_core::FakerError::InputLimitExceeded {
+                limit: 1_000_000,
+                actual: count,
+                context: "factory batch",
+            });
+        }
         let mut rows = Vec::with_capacity(count);
         for idx in 0..count {
             rows.push(definition(idx, &mut self.generator)?);

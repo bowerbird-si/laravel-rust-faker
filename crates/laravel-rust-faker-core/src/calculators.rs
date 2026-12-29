@@ -163,7 +163,7 @@ pub mod isbn {
     /// Validates an ISBN-10 string (`Isbn::isValid`).
     #[must_use]
     pub fn is_valid(isbn: &str) -> bool {
-        if isbn.len() != 10 {
+        if isbn.len() != 10 || !isbn.is_ascii() {
             return false;
         }
         let Ok(expected) = checksum(&isbn[..9]) else {
@@ -271,7 +271,7 @@ pub fn is_valid_be_vat(vat: &str) -> bool {
 #[must_use]
 pub fn is_valid_fr_nir(nir: &str) -> bool {
     let clean: String = nir.chars().filter(|&c| c != ' ').collect();
-    if clean.len() != 15 {
+    if clean.len() != 15 || !clean.is_ascii() {
         return false;
     }
     let body = clean[..13].replace("2A", "19").replace("2B", "18");
@@ -311,20 +311,25 @@ pub fn is_valid_gb_vat(vat: &str) -> bool {
         return false;
     };
     if let Some(code) = rest.strip_prefix("GD").or_else(|| rest.strip_prefix("HA")) {
-        return code.len() == 3 && code.bytes().all(|b| b.is_ascii_digit());
+        return code.len() == 3
+            && code.bytes().all(|b| b.is_ascii_digit())
+            && (rest.starts_with("GD") == (code.as_bytes()[0] < b'5'));
+    }
+    if rest.len() > 15 {
+        return false;
     }
     let parts: Vec<&str> = rest.split(' ').collect();
     if (parts.len() == 3 || parts.len() == 4)
         && parts[0].len() == 3
         && parts[1].len() == 4
-        && parts[2].len() == 2
+        && (1..=2).contains(&parts[2].len())
         && parts.iter().all(|p| p.bytes().all(|b| b.is_ascii_digit()))
     {
         if parts.len() == 4 && parts[3].len() != 3 {
             return false;
         }
         let base = format!("{}{}", parts[0], parts[1]);
-        return calculate_gb_vat_mod97(&base, true).is_ok_and(|exp| exp == parts[2]);
+        return calculate_gb_vat_mod97(&base, true).is_ok_and(|exp| exp == format!("{:0>2}", parts[2]));
     }
     false
 }

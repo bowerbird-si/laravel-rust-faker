@@ -5,28 +5,28 @@ Install laravel-rust-faker, register FakerServiceProvider in a Laravel for Rust 
 ## Prerequisites
 
 - Rust 1.99 or newer (edition 2024).
-- Laravel for Rust `0.3` when using the `laravel-rust-faker` adapter crate.
+- Laravel for Rust `0.7` when using the `laravel-rust-faker` adapter crate.
 - For framework-free projects, depend only on `laravel-rust-faker-core`.
 
 ## Install
 
-Add the crate from Git until the first crates.io release is published:
+Add the adapter to your Cargo manifest.
 
 ```toml
 [dependencies]
-laravel-rust-faker = { git = "https://github.com/bowerbird-si/laravel-rust-faker" }
+laravel-rust-faker = "0.1"
 ```
 
 For framework-free usage without Laravel:
 
 ```toml
 [dependencies]
-laravel-rust-faker-core = { git = "https://github.com/bowerbird-si/laravel-rust-faker" }
+laravel-rust-faker-core = "0.1"
 ```
 
 ## Minimal runnable example
 
-This example matches [`crates/laravel-rust-faker/examples/quickstart.rs`](../crates/laravel-rust-faker/examples/quickstart.rs):
+For a longer example, see [`crates/laravel-rust-faker/examples/quickstart.rs`](../crates/laravel-rust-faker/examples/quickstart.rs).
 
 ```rust
 use laravel_rust_faker::{Locale, Result, fake_for};

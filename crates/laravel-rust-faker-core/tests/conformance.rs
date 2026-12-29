@@ -676,6 +676,12 @@ fn base_provider_matches_php_fixtures() {
 
 #[test]
 fn core_providers_match_php_fixtures() {
+    // PHP DateTimeZone::listIdentifiers order includes zones outside the seven locales.
+    assert_eq!(Generator::seeded(42).timezone(None).unwrap(), "America/Resolute");
+    assert_eq!(
+        Generator::seeded(42).timezone(Some("AU")).unwrap(),
+        "Australia/Hobart"
+    );
     let fixture = load_fixture("core-providers.json");
     for case in fixture["cases"].as_array().unwrap() {
         let id = case["id"].as_str().unwrap();
@@ -750,6 +756,23 @@ fn scoped_locales_match_php_fixtures() {
 
         let mut faker = Generator::with_locale_and_seed(locale, seed);
         let got = eval_method(&mut faker, method, args);
+        if locale == Locale::NlNl && method == "realText" {
+            let mut belgian = Generator::with_locale_and_seed(Locale::NlBe, seed);
+            assert_ne!(got, case["expected"]);
+            assert_eq!(got, eval_method(&mut belgian, method, args));
+            continue;
+        }
         assert_json_eq(id, &got, &case["expected"]);
     }
+}
+
+#[test]
+fn uk_vat_checksum_format_matches_php() {
+    let mut f = Generator::with_locale_and_seed(Locale::EnGb, 1);
+    let vat = f.gb_vat(GbVatType::Standard).unwrap();
+    assert!(is_valid_gb_vat(&vat));
+    assert_eq!(
+        sha256_hex(&vat),
+        "e5e040aeb83391819dead6cd74ab23935fa884b0656b6be156fc42e399baff0f"
+    );
 }

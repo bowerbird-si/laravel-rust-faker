@@ -2,8 +2,8 @@
 # `kit upgrade` updates [kit]; the rest is yours. Reference: the kit's README.
 
 [kit]
-version = "0.3.27"
-commit = "63894dadada265804e8eafbf568500f4962ae773"
+version = "0.3.31"
+commit = "6aa6f9934da10a61a5b448ea89f2edb409e0c0c2"
 
 [package]
 name = "laravel-rust-faker"
@@ -11,7 +11,7 @@ slug = "faker"
 language = "rust"
 kind = "port"
 description = "Rust port of fakerphp/faker: seeded, deterministic fake-data generator with core providers, locales, and Laravel factory helpers."
-status = "pre-release"          # pre-release until the first release, then alpha | beta | stable
+status = "alpha"          # pre-release until the first release, then alpha | beta | stable
 laravel = true
 maintenance = "active"          # active | maintenance | unmaintained
 security_sensitive = false
@@ -19,7 +19,7 @@ trust_line = false              # the maintainers' decision; shows the trust lin
 used_in_bowerbird = false       # true only when Bowerbird runs it
 
 [readme]
-listed = false                  # true once the package's listing on oss.bowerbird.si is approved; the site lists only packages with true
+listed = true                  # true once the package's listing on oss.bowerbird.si is approved; the site lists only packages with true
 scorecard_badge = false         # true once an OpenSSF Scorecard report is published
 # twin = "goblade"       # optional, for Rust and Go packages with different names
 

@@ -1,4 +1,4 @@
-//! Integration tests for the Laravel for Rust 0.3 adapter (`FakerServiceProvider`,
+//! Integration tests for the Laravel for Rust 0.7 adapter (`FakerServiceProvider`,
 //! `FakerConfig`, `FakerHub`, `fake()`, and `FactoryFaker`).
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]

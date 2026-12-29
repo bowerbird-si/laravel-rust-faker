@@ -30,7 +30,7 @@ source = "self"
 
 [parity]
 level = "core"
-verified = 2026-12-15
+verified = 2026-12-30
 
 # ---------------------------------------------------------------------------
 # PRNG and Generator modifiers
@@ -330,7 +330,7 @@ id = "internet.transliterate_intl"
 upstream = "Internet::transliterate() switches to ICU Transliterator when ext-intl is loaded"
 status = "diverged"
 core = false
-reason = "Always uses Faker's built-in ASCII transliteration table (matching PHP without ext-intl) to keep output deterministic without ICU version drift."
+reason = "Defaults to Faker's built-in ASCII transliteration table (matching PHP without ext-intl) to keep output deterministic without ICU version drift."
 tests = [
   "crates/laravel-rust-faker-core/tests/conformance.rs::personal_identifiers_match_php_sha256_and_checksums",
   "conformance/fixtures/personal-identifiers.json#internet-username-de-de",
@@ -436,7 +436,8 @@ tests = [
 [[ability]]
 id = "text.markov"
 upstream = "Text::realText() / realTextBetween()"
-status = "covered"
+status = "diverged"
+reason = "The nl_NL text provider uses the nl_BE corpus because the original text has territorial copyright restrictions."
 core = true
 tests = [
   "crates/laravel-rust-faker-core/tests/conformance.rs::scoped_locales_match_php_fixtures",

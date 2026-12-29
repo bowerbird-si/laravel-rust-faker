@@ -4,6 +4,23 @@ use crate::data::core_tables::LOREM_WORDS;
 use crate::error::{FakerError, Result};
 use crate::generator::Generator;
 
+/// Maximum number of items in a Lorem collection.
+pub const MAX_LOREM_COUNT: usize = 10_000;
+
+/// Maximum requested length for Lorem and Markov text.
+pub const MAX_TEXT_CHARS: usize = 1_000_000;
+
+pub(crate) fn check_text_length(actual: usize) -> Result<()> {
+    if actual > MAX_TEXT_CHARS {
+        return Err(FakerError::InputLimitExceeded {
+            limit: MAX_TEXT_CHARS,
+            actual,
+            context: "text length",
+        });
+    }
+    Ok(())
+}
+
 impl Generator {
     /// Returns a single lorem ipsum word (`Lorem::word`).
     pub fn word(&mut self) -> String {
@@ -15,6 +32,7 @@ impl Generator {
 
     /// Returns `nb` random lorem ipsum words (`Lorem::words($nb, false)`).
     pub fn words(&mut self, nb: usize) -> Vec<String> {
+        let nb = nb.min(MAX_LOREM_COUNT);
         let mut out = Vec::with_capacity(nb);
         for _ in 0..nb {
             out.push(self.word());
@@ -50,6 +68,7 @@ impl Generator {
 
     /// Returns `nb` random sentences (`Lorem::sentences($nb, false)`).
     pub fn sentences(&mut self, nb: usize) -> Vec<String> {
+        let nb = nb.min(MAX_LOREM_COUNT);
         let mut out = Vec::with_capacity(nb);
         for _ in 0..nb {
             out.push(self.sentence(6, true));
@@ -77,6 +96,7 @@ impl Generator {
 
     /// Returns `nb` random paragraphs (`Lorem::paragraphs($nb, false)`).
     pub fn paragraphs(&mut self, nb: usize) -> Vec<String> {
+        let nb = nb.min(MAX_LOREM_COUNT);
         let mut out = Vec::with_capacity(nb);
         for _ in 0..nb {
             out.push(self.paragraph(3, true));
@@ -94,6 +114,7 @@ impl Generator {
     /// # Errors
     /// Returns [`FakerError::InvalidArgument`] if `max_nb_chars < 5`.
     pub fn text(&mut self, max_nb_chars: usize) -> Result<String> {
+        check_text_length(max_nb_chars)?;
         if max_nb_chars < 5 {
             return Err(FakerError::invalid_argument(
                 "text() can only generate text of at least 5 characters",
@@ -138,7 +159,7 @@ impl Generator {
 
     pub(crate) fn randomize_nb_elements(&mut self, nb: usize) -> usize {
         let factor = self.number_between(60, 140) as usize;
-        (nb * factor / 100) + 1
+        (nb.min(MAX_LOREM_COUNT) * factor / 100) + 1
     }
 }
 

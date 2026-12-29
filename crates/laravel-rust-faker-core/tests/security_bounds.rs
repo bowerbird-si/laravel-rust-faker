@@ -77,6 +77,11 @@ fn regexify_bothify_asciify_bounds_enforced() {
         Err(FakerError::InputLimitExceeded { .. })
     ));
 
+    assert!(matches!(
+        faker.regexify("(abcdefghij){1000}(abcdefghij){1000}"),
+        Err(FakerError::InputLimitExceeded { .. })
+    ));
+
     // HTML depth/width bounds enforced
     assert!(matches!(
         faker.random_html(MAX_HTML_DEPTH + 1, 2),
@@ -150,6 +155,8 @@ fn file_copy_works_and_rejects_bad_directories() {
     let mut faker = Generator::seeded(42);
     let copied = faker.file(src.path(), dst.path(), true).unwrap();
     assert!(copied.is_file());
+    let mut again = Generator::seeded(42);
+    assert!(again.file(src.path(), dst.path(), true).is_err());
     assert_eq!(copied.extension().and_then(|e| e.to_str()), Some("txt"));
     assert_eq!(std::fs::read(&copied).unwrap(), b"hello");
 
@@ -183,4 +190,25 @@ fn firefox_and_credit_card_expiration_respect_fixed_clock() {
         a.date_time_this_month(None, None).unwrap(),
         b.date_time_this_month(None, None).unwrap()
     );
+}
+
+#[test]
+fn provider_boundary_values() {
+    use laravel_rust_faker_core::{BiasedFn, calculators};
+    let mut f = Generator::seeded(7);
+    assert!(f.real_text_between(1, usize::MAX, 2).is_err());
+    assert!(f.text(usize::MAX).is_err());
+    assert_eq!(f.words(usize::MAX).len(), 10_000);
+    assert!(f.random_elements(&[1], Some(usize::MAX), true).is_err());
+    assert!(f.parse(&"{".repeat(MAX_PATTERN_LEN + 1)).is_err());
+    for n in [1024, 2048, 4096] {
+        let template = "{".repeat(n);
+        assert_eq!(f.parse(&template).unwrap(), template);
+    }
+    assert!(
+        f.biased_number_between(i64::MIN, i64::MAX, BiasedFn::Sqrt)
+            .is_ok()
+    );
+    assert!(!calculators::isbn::is_valid(&format!("{}é", "0".repeat(8))));
+    assert!(!calculators::is_valid_fr_nir(&format!("{}é0", "0".repeat(12))));
 }

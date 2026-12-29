@@ -17,7 +17,7 @@ pub const MAX_PARSE_DEPTH: usize = 16;
 /// Seeded, deterministic fake-data generator matching PHP `Faker\Generator`.
 ///
 /// Use [`Generator::new`] (defaults to `en_US`) or [`Generator::with_locale`], then call
-/// [`Generator::seed`] to reproduce PHP `fakerphp/faker` v1.24.1 output byte-for-byte.
+/// [`Generator::seed`] for repeatable output.
 #[derive(Clone, Debug)]
 pub struct Generator {
     pub(crate) rng: PhpMt19937,
@@ -25,7 +25,7 @@ pub struct Generator {
     pub(crate) unique_seen: HashMap<String, HashSet<String>>,
     pub(crate) default_timezone: String,
     pub(crate) fixed_now: Option<i64>,
-    pub(crate) markov_cache: HashMap<usize, MarkovTable>,
+    pub(crate) markov_cache: HashMap<usize, std::sync::Arc<MarkovTable>>,
 }
 
 impl Default for Generator {
@@ -163,6 +163,7 @@ impl Generator {
     /// Returns [`FakerError::UnknownFormat`] if a placeholder names an unknown formatter, or
     /// [`FakerError::InputLimitExceeded`] if template expansion exceeds [`MAX_PARSE_DEPTH`].
     pub fn parse(&mut self, template: &str) -> Result<String> {
+        crate::providers::base::check_pattern_len(template, "parse")?;
         self.parse_depth(template, 0)
     }
 
@@ -180,15 +181,17 @@ impl Generator {
         while let Some(start) = rest.find("{{") {
             out.push_str(&rest[..start]);
             let after_open = &rest[start + 2..];
-            if let Some(end) = after_open.find("}}") {
-                let raw_token = &after_open[..end];
-                let token = raw_token.trim();
-                if is_valid_token(token) {
-                    let rendered = self.format_depth(token, depth + 1)?;
-                    out.push_str(&rendered);
-                    rest = &after_open[end + 2..];
-                    continue;
-                }
+            let Some(end) = after_open.find("}}") else {
+                out.push_str(&rest[start..]);
+                return Ok(out);
+            };
+            let raw_token = &after_open[..end];
+            let token = raw_token.trim();
+            if is_valid_token(token) {
+                let rendered = self.format_depth(token, depth + 1)?;
+                out.push_str(&rendered);
+                rest = &after_open[end + 2..];
+                continue;
             }
             out.push_str("{{");
             rest = after_open;
